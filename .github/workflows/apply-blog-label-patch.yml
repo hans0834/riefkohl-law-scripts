@@ -1,0 +1,24 @@
+name: Apply blog label language patch (one-off)
+on:
+  push:
+    branches: [blog-label-language]
+    paths: ['.github/workflows/apply-blog-label-patch.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch and check the result
+        run: |
+          git apply tools/blog-label-language/blog-label-language.patch
+          echo "b480d8c2c53a530e5662bf84fee03e1fb415f881e2afdbff0b937e0710d44f9d  js/post-formatter.js" | sha256sum -c -
+      - name: Commit result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r -q -f tools/blog-label-language
+          git add js
+          git commit -q -m "Blog posts: label language from the post's own text"
+          git push

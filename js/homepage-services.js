@@ -145,10 +145,10 @@ function transformHero(htmlDiv, sec) {
   h1.style.display = 'none';
   if (subtitle) subtitle.style.display = 'none';
 
-  // Hide the duplicate text link "Book Your Free Strategy Call →"
+  // Hide the duplicate text link "Book a Free Initial Consultation →" (formerly "Book Your Free Strategy Call →")
   for (var k = 0; k < kids.length; k++) {
     var kid = kids[k];
-    if (kid.tagName === 'P' && kid.textContent.trim().indexOf('Book Your Free Strategy Call') > -1) {
+    if (kid.tagName === 'P' && /Book (Your|a) Free (Strategy Call|Initial Consultation)/.test(kid.textContent)) {
       kid.style.display = 'none';
     }
   }
@@ -169,7 +169,7 @@ function transformHero(htmlDiv, sec) {
     '<div class="rl-trust-metric"><span class="rl-trust-metric-num">$100M+</span><span class="rl-trust-metric-label">In Transactions Handled</span></div>' +
     '<div class="rl-trust-metric"><span class="rl-trust-metric-num">4</span><span class="rl-trust-metric-label">Bar Admissions (PR, DC, Federal, 1st Cir.)</span></div>' +
     '<div class="rl-trust-metric"><span class="rl-trust-metric-num">10+</span><span class="rl-trust-metric-label">Years of Legal Experience</span></div>' +
-    '<div class="rl-trust-metric"><span class="rl-trust-metric-num">Free</span><span class="rl-trust-metric-label">30-Minute Strategy Call</span></div>';
+    '<div class="rl-trust-metric"><span class="rl-trust-metric-num">Free</span><span class="rl-trust-metric-label">30-Minute Initial Consultation</span></div>';
   hero.parentNode.insertBefore(metrics, hero.nextSibling);
 }
 
@@ -222,6 +222,16 @@ function transformPracticeAreas(htmlDiv) {
 
   if (practiceAreas.length === 0) return;
 
+  /* The native headings list "Puerto Rico Tax Incentives" under the
+     "Trusts & Estate Planning" group, so its card wore the wrong label.
+     Give it its own label; it still sorts with the first row. (Dec 25 2026) */
+  practiceAreas.forEach(function(pa) {
+    if (/Tax Incentives/i.test(pa.title)) {
+      pa.sortCategory = pa.category;
+      pa.category = 'Tax Incentives';
+    }
+  });
+
   // Merge "Business Formation" into "Corporate & Transactional"
   var bfIdx = -1, ctIdx = -1;
   for (var m = 0; m < practiceAreas.length; m++) {
@@ -237,8 +247,8 @@ function transformPracticeAreas(htmlDiv) {
   // Reorder: Trusts & Estate Planning first, then Business, then others
   var categoryOrder = ['Trusts & Estate Planning', 'For Your Business'];
   practiceAreas.sort(function(a, b) {
-    var aIdx = categoryOrder.indexOf(a.category);
-    var bIdx = categoryOrder.indexOf(b.category);
+    var aIdx = categoryOrder.indexOf(a.sortCategory || a.category);
+    var bIdx = categoryOrder.indexOf(b.sortCategory || b.category);
     if (aIdx === -1) aIdx = 99;
     if (bIdx === -1) bIdx = 99;
     return aIdx - bIdx;
@@ -386,11 +396,11 @@ function transformBioSection(htmlDiv) {
   var IS_ES = window.location.pathname.indexOf('/es') === 0;
 
   var bio = el('div', 'rl-rd-bio-section');
-  bio.style.cssText = 'max-width:960px;margin:48px auto;padding:0 28px;';
+  bio.style.cssText = 'max-width:1012px;margin:48px auto;';
   bio.innerHTML =
-    '<div class="rl-rd-bio-inner" style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;">' +
-      '<div class="rl-rd-bio-photo" style="flex:0 0 200px;max-width:200px;margin:0 auto;">' +
-        '<img src="https://images.squarespace-cdn.com/content/v1/6341e033d606ac41fb5ed5de/606d9f84-e940-4332-b3fa-04a878d3fd06/IMG_0165.jpg?format=500w" alt="Attorney Hans E. Riefkohl Hernandez, founder of Riefkohl Law in San Juan, Puerto Rico" width="200" height="155" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block;">' +
+    '<div class="rl-rd-bio-inner" style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;">' +
+      '<div class="rl-rd-bio-photo" style="flex:0 0 280px;max-width:280px;">' +
+        '<img src="https://images.squarespace-cdn.com/content/v1/6341e033d606ac41fb5ed5de/606d9f84-e940-4332-b3fa-04a878d3fd06/IMG_0165.jpg?format=750w" alt="Attorney Hans E. Riefkohl Hernandez, founder of Riefkohl Law in San Juan, Puerto Rico" width="280" height="217" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block;">' +
       '</div>' +
       '<div class="rl-rd-bio-text" style="flex:1 1 320px;min-width:0;">' +
         '<h2 class="rl-rd-section-heading" style="text-align:left;margin:0 0 12px;padding:0;">' +
@@ -497,7 +507,7 @@ function transformServicesHero(htmlDiv) {
   hero.innerHTML =
     '<h2>' + escHtml(heroH2.textContent.trim()) + '</h2>' +
     '<p>' + escHtml(descText) + '</p>' +
-    '<a class="rl-rd-cta-btn" href="/calendly">Book Your Free Strategy Call</a>';
+    '<a class="rl-rd-cta-btn" href="/calendly">Book a Free Initial Consultation</a>';
 
   // Hide originals (hero H2, desc, empty P, H4 CTA, practice areas list, empty Ps)
   for (var i = 0; i <= 7; i++) {
@@ -827,7 +837,7 @@ function transformServicesDisclaimer(htmlDiv) {
       cta.style.maxWidth = '800px';
       cta.innerHTML =
         '<h2 style="color:#fff !important">Ready to Discuss Your Legal Matter?</h2>' +
-        '<a class="rl-rd-cta-btn" href="/calendly">Book Your Free Strategy Call</a>';
+        '<a class="rl-rd-cta-btn" href="/calendly">Book a Free Initial Consultation</a>';
       child.style.display = 'none';
       child.parentNode.insertBefore(cta, child.nextSibling);
       continue;

@@ -152,7 +152,7 @@ function injectOrganizationSchema() {
         'urlTemplate': SITE_URL + '/calendly',
         'actionPlatform': ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform']
       },
-      'name': 'Book a Free Strategy Call'
+      'name': 'Book a Free Initial Consultation'
     }
   };
 

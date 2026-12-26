@@ -25,7 +25,7 @@ function createCallBanner() {
   banner.setAttribute('aria-label', IS_ES ? 'Información de contacto' : 'Contact information');
 
   var callText = IS_ES ? 'Llame ahora' : 'Call now';
-  var ctaText = IS_ES ? 'Consulta gratuita' : 'Free Strategy Call';
+  var ctaText = IS_ES ? 'Consulta gratuita' : 'Free Consultation';
   var bookUrl = IS_ES ? '/espanol-cita' : BOOK_URL;
 
   banner.innerHTML =
@@ -63,6 +63,22 @@ function syncCallBannerOffset() {
   var banner = document.querySelector('.rl-call-banner');
   var h = banner ? Math.ceil(banner.getBoundingClientRect().height) : 0;
   document.documentElement.style.setProperty('--rl-callbar-h', h + 'px');
+  syncHeaderHeight();
+}
+
+/* The site header is position:absolute, so a panel we inject at the very top
+   of the page (the Act 60 hero) starts underneath it: on /act-60-tax-incentives
+   the hero's badge and headline were hidden behind the logo and navigation.
+   Publish the header's height so such panels can pad themselves clear of it
+   (.rl-act60-hero in all-styles.css). 0px when the header is in normal flow.
+   (Dec 25 2026) */
+function syncHeaderHeight() {
+  var header = document.querySelector('header.header') || document.querySelector('#header');
+  var hh = 0;
+  if (header && window.getComputedStyle(header).position === 'absolute') {
+    hh = Math.ceil(header.getBoundingClientRect().height);
+  }
+  document.documentElement.style.setProperty('--rl-header-h', hh + 'px');
 }
 
 /* ===== 2. STICKY MOBILE CTA BAR ===== */
@@ -173,7 +189,7 @@ function injectLocalBusinessSchema() {
           'urlTemplate': 'https://www.riefkohllaw.com/calendly',
           'actionPlatform': ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform']
         },
-        'name': 'Book a Free Strategy Call',
+        'name': 'Book a Free Initial Consultation',
         'description': 'Schedule a free initial consultation with Riefkohl Law'
       },
       {
@@ -215,37 +231,37 @@ function injectPageCTAs() {
       body: IS_ES
         ? 'Obtenga una evaluación personalizada de su elegibilidad para el programa de incentivos contributivos más poderoso de Puerto Rico.'
         : 'Get a personalized assessment of your eligibility for Puerto Rico\'s most powerful tax incentive program.',
-      btn: IS_ES ? 'Reserve Su Consulta Gratuita' : 'Book Your Free Strategy Call',
+      btn: IS_ES ? 'Reserve su consulta inicial gratuita' : 'Book a Free Initial Consultation',
       secondary: IS_ES ? 'O llame al (787) 236-1657' : 'Or call (787) 236-1657'
     },
     '/act-60-federal-residency-test-puerto-rico': {
       heading: 'Not Sure If You Pass the Residency Test?',
-      body: 'Puerto Rico\'s residency tests have specific safe harbors and traps for newcomers. A 30-minute consultation will tell you exactly where you stand.',
-      btn: 'Book Your Act 60 Compliance Review',
+      body: 'Puerto Rico\'s residency tests have specific safe harbors and traps for newcomers. Start with a free 30-minute initial consultation.',
+      btn: 'Book a Free Initial Consultation',
       secondary: 'Or call (787) 236-1657'
     },
     '/act-60-compliance-requirements-audit-triggers': {
       heading: 'Stay Compliant. Avoid the Audit.',
       body: 'Act 60 compliance has strict annual reporting and residency requirements. We review your situation, identify gaps, and help you stay protected.',
-      btn: 'Book a Compliance Consultation',
+      btn: 'Book a Free Initial Consultation',
       secondary: 'Or call (787) 236-1657'
     },
     '/act-60-income-sourcing-rules-puerto-rico': {
       heading: 'Is Your Income Properly Sourced to Puerto Rico?',
       body: 'Incorrect income sourcing is the #1 reason the IRS challenges Act 60 benefits. Get clarity on your specific situation before filing.',
-      btn: 'Book an Income Sourcing Review',
+      btn: 'Book a Free Initial Consultation',
       secondary: 'Or call (787) 236-1657'
     },
     '/act-60-year-of-move-safe-harbor-transition-year': {
       heading: 'Planning Your Move to Puerto Rico?',
       body: 'The year-of-move transition rules determine when your Act 60 benefits begin. Get the timing right to maximize your tax savings from day one.',
-      btn: 'Book a Pre-Move Strategy Call',
+      btn: 'Book a Free Initial Consultation',
       secondary: 'Or call (787) 236-1657'
     },
     '/puerto-rico-estate-planning-nrnc-classification': {
       heading: 'Act 60 Decree Holder? Your Estate Plan Matters.',
       body: 'NRNC classification affects how your assets are taxed at death. A properly structured estate plan protects your Act 60 benefits for your heirs.',
-      btn: 'Book an Estate Planning Consultation',
+      btn: 'Book a Free Initial Consultation',
       secondary: 'Or call (787) 236-1657'
     },
     '/puerto-rico-trusts': {
@@ -258,26 +274,26 @@ function injectPageCTAs() {
     },
     '/about': {
       heading: 'Ready to Discuss Your Legal Needs?',
-      body: 'Schedule a free 30-minute strategy call. We\'ll review your situation, answer your questions, and outline a clear path forward\u2014with clear flat-fee pricing for most matters.',
-      btn: 'Book Your Free Strategy Call',
+      body: 'Schedule a free 30-minute initial consultation. We\'ll review your situation, answer your questions, and outline a clear path forward\u2014with clear flat-fee pricing for most matters.',
+      btn: 'Book a Free Initial Consultation',
       secondary: 'Or call (787) 236-1657'
     },
     '/about-us': {
       heading: 'Ready to Discuss Your Legal Needs?',
-      body: 'Schedule a free 30-minute strategy call. We\'ll review your situation, answer your questions, and outline a clear path forward\u2014with clear flat-fee pricing for most matters.',
-      btn: 'Book Your Free Strategy Call',
+      body: 'Schedule a free 30-minute initial consultation. We\'ll review your situation, answer your questions, and outline a clear path forward\u2014with clear flat-fee pricing for most matters.',
+      btn: 'Book a Free Initial Consultation',
       secondary: 'Or call (787) 236-1657'
     },
     '/blog': {
       heading: 'Have Questions About What You\'re Reading?',
-      body: 'Our articles provide general guidance, but every situation is different. Get personalized advice in a free strategy call.',
-      btn: 'Book a Free Strategy Call',
+      body: 'Our articles provide general guidance, but every situation is different. Get personalized advice in a free 30-minute initial consultation.',
+      btn: 'Book a Free Initial Consultation',
       secondary: 'Or call (787) 236-1657'
     },
     '/services': {
       heading: 'Let\'s Find the Right Service for You',
-      body: 'Not sure where to start? A 30-minute strategy call will help us understand your needs and recommend the best approach\u2014with clear flat-fee pricing for most matters.',
-      btn: 'Book Your Free Strategy Call',
+      body: 'Not sure where to start? A free 30-minute initial consultation will help us understand your needs and recommend the best approach\u2014with clear flat-fee pricing for most matters.',
+      btn: 'Book a Free Initial Consultation',
       secondary: 'Or call (787) 236-1657'
     }
   };
@@ -320,7 +336,7 @@ function injectUrgencyBanner() {
 
   /* Dismissed within the last 14 days? Stay hidden. */
   try {
-    var dismissedAt = parseInt(localStorage.getItem('rlUrgency2Dismissed') || '0', 10);
+    var dismissedAt = parseInt(localStorage.getItem('rlUrgency3Dismissed') || '0', 10);
     if (dismissedAt && (Date.now() - dismissedAt) < 14 * 24 * 60 * 60 * 1000) return;
   } catch (e) {}
 
@@ -330,20 +346,16 @@ function injectUrgencyBanner() {
   var es = IS_ES || esSlug;
 
   var copyEN =
-    '<span><strong>Two deadlines:</strong> file for Act 60 by <strong>Dec 31, 2026</strong> to keep the legacy 0% rate ' +
-    '(<a href="/resources/act-60-filing-date-vs-move-date-deadline">details</a>) \u00b7 ' +
-    'Puerto Rico\u2019s new trust law takes effect <strong>Jan 30, 2027</strong> ' +
+    '<span>Puerto Rico\u2019s new trust law takes effect <strong>Jan 30, 2027</strong> ' +
     '(<a href="/resources/revocable-trusts-puerto-rico">what changes</a>)</span>';
   var copyES =
-    '<span><strong>Dos fechas clave:</strong> radique su solicitud de Ley 60 antes del <strong>31 de diciembre de 2026</strong> para conservar la tasa de 0% ' +
-    '(<a href="/resources/ley-60-fecha-limite-2026">detalles</a>) \u00b7 ' +
-    'La nueva ley de fideicomisos entra en vigor el <strong>30 de enero de 2027</strong> ' +
+    '<span>La nueva ley de fideicomisos entra en vigor el <strong>30 de enero de 2027</strong> ' +
     '(<a href="/resources/fideicomisos-revocables-puerto-rico">qu\u00e9 cambia</a>)</span>';
 
   var banner = document.createElement('div');
   banner.className = 'rl-urgency-banner';
   banner.setAttribute('role', 'region');
-  banner.setAttribute('aria-label', es ? 'Fechas l\u00edmite legales' : 'Legal deadlines');
+  banner.setAttribute('aria-label', es ? 'Aviso legal' : 'Legal notice');
   banner.style.position = 'relative';
   banner.style.paddingRight = '38px';
   banner.innerHTML =
@@ -353,7 +365,7 @@ function injectUrgencyBanner() {
     'style="position:absolute;top:50%;right:8px;transform:translateY(-50%);background:none;border:0;color:#F5F1E8;cursor:pointer;font-size:17px;line-height:1;padding:6px 8px;opacity:.75">\u00d7</button>';
 
   banner.querySelector('.rl-urgency-close').addEventListener('click', function () {
-    try { localStorage.setItem('rlUrgency2Dismissed', String(Date.now())); } catch (e) {}
+    try { localStorage.setItem('rlUrgency3Dismissed', String(Date.now())); } catch (e) {}
     if (banner.parentNode) banner.parentNode.removeChild(banner);
   });
 
@@ -411,9 +423,8 @@ function injectAct60Hero() {
         '<div class="rl-act60-hero-benefit"><span class="rl-act60-hero-benefit-icon">\u2713</span> Annual Compliance Handled</div>' +
         '<div class="rl-act60-hero-benefit"><span class="rl-act60-hero-benefit-icon">\u2713</span> Clear Flat-Fee Pricing</div>' +
       '</div>' +
-      '<a href="' + bookUrl + '" class="rl-act60-hero-cta">Book Your Free Act 60 Strategy Call</a>' +
+      '<a href="' + bookUrl + '" class="rl-act60-hero-cta">Book a Free 30-Minute Initial Consultation</a>' +
       '<p class="rl-act60-hero-secondary">Or call <a href="' + PHONE_TEL + '">' + PHONE + '</a></p>' +
-      '<div class="rl-act60-hero-urgency"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-2px;margin-right:2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5l3 2"></path></svg> 0% IRI capital gains rate: applications must be filed by Dec 31, 2026 \u2014 applications filed from 2027 get 4%. Act now.</div>' +
     '</div>';
 
   // Insert after the call banner, before page content
@@ -448,9 +459,9 @@ function injectAct60MidCTA() {
     var midCta = document.createElement('div');
     midCta.className = 'rl-mid-cta';
     midCta.innerHTML =
-      '<h3>Not Sure Which Act 60 Program Fits Your Situation?</h3>' +
-      '<p>Chapter 3 for export businesses (4% corporate rate) or Chapter 2 for individual investors (capital gains benefits)\u2014a 30-minute call will clarify your best path.</p>' +
-      '<a href="' + bookUrl + '">Get Your Free Eligibility Assessment</a>';
+      '<h3>Have Questions About Your Situation?</h3>' +
+      '<p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p>' +
+      '<a href="' + bookUrl + '">Book a Free Initial Consultation</a>';
 
     // Insert before the Chapter 2 heading (or its parent block)
     var target = chapter2Heading.closest('.sqs-block') || chapter2Heading.parentElement || chapter2Heading;
@@ -482,19 +493,19 @@ function injectAct60Sections() {
           '<li>Export services compliance &amp; annual reporting</li>' +
           '<li>100% PR income tax exemption on distributions to BFR shareholders</li>' +
         '</ul>' +
-        '<a href="' + bookUrl + '" class="rl-act60-persona-cta">Book Export Services Consultation</a>' +
+        '<a href="' + bookUrl + '" class="rl-act60-persona-cta">Book a Free Initial Consultation</a>' +
       '</div>' +
       '<div class="rl-act60-persona">' +
         '<span class="rl-act60-persona-badge">Chapter 2</span>' +
         '<h3>Individual Investors</h3>' +
-        '<p class="rl-act60-persona-rate">0% Capital Gains (through 2026) \u2192 4% (2027+)</p>' +
+        '<p class="rl-act60-persona-rate">Preferential Rates on Capital Gains, Interest &amp; Dividends</p>' +
         '<ul>' +
           '<li>Capital gains, crypto, and investment income</li>' +
           '<li>Bona fide residency &amp; presence test compliance</li>' +
           '<li>Residency file coordinated with your state tax advisor</li>' +
           '<li>Estate planning coordination with Act 60 benefits</li>' +
         '</ul>' +
-        '<a href="' + bookUrl + '" class="rl-act60-persona-cta">Book Investor Relocation Call</a>' +
+        '<a href="' + bookUrl + '" class="rl-act60-persona-cta">Book a Free Initial Consultation</a>' +
       '</div>' +
     '</div>';
 
@@ -538,44 +549,7 @@ function injectAct60Sections() {
     '</div>' +
     '<p class="rl-act60-price-disclaimer" style="max-width:560px;margin:16px auto 0;text-align:center;font-size:.82rem;color:var(--rl-warm-600,#5b5647);line-height:1.55;">The prices shown are representative examples that reflect what many engagements look like. The fee for each matter is determined based on your specific circumstances.</p>';
 
-  // --- RATE COMPARISON (#19). Countdown timer (#18) removed 2026-11-08: lawyer-advertising rules (no countdown timers). ---
-  container.innerHTML +=
-    '<h2 class="rl-act60-section-title">Your Filing Date Sets Your Rate</h2>' +
-    '<p class="rl-act60-section-subtitle">Under DDEC Informative Bulletin 2026-004, a Resident Individual Investor application filed on the Incentives Portal by 11:59 p.m. on December 31, 2026 keeps 0% through 2035; the proof is the filing-fee payment timestamp. Applications filed from January 1, 2027 receive 4% through 2055. The approval date does not change the rate.</p>' +
-    '<table class="rl-act60-compare">' +
-      '<thead><tr>' +
-        '<th>Tax Benefit</th>' +
-        '<th>Filed by Dec 31, 2026</th>' +
-        '<th>Filed 2027+</th>' +
-      '</tr></thead>' +
-      '<tbody>' +
-        '<tr>' +
-          '<td>Capital Gains Rate</td>' +
-          '<td class="rl-highlight">0%</td>' +
-          '<td>4%</td>' +
-        '</tr>' +
-        '<tr>' +
-          '<td>On a $1M Gain</td>' +
-          '<td class="rl-compare-savings">You keep $1,000,000</td>' +
-          '<td>You keep $960,000</td>' +
-        '</tr>' +
-        '<tr>' +
-          '<td>On a $5M Gain</td>' +
-          '<td class="rl-compare-savings">You keep $5,000,000</td>' +
-          '<td>You keep $4,800,000</td>' +
-        '</tr>' +
-        '<tr>' +
-          '<td>Corporate Tax (Ch. 3)</td>' +
-          '<td class="rl-highlight">4%</td>' +
-          '<td>4% (unchanged)</td>' +
-        '</tr>' +
-        '<tr>' +
-          '<td>Distribution Exemption</td>' +
-          '<td class="rl-highlight">100%</td>' +
-          '<td>100% (unchanged)</td>' +
-        '</tr>' +
-      '</tbody>' +
-    '</table>';
+  // --- RATE COMPARISON (#19) removed 2026-12-21: Dec 31, 2026 filing-deadline marketing retired (Hans). ---
 
   // --- TESTIMONIALS (#12) --- removed 2026-10-25: unverified client quotes (lawyer-advertising compliance).
   // Restore only with real, consented quotes in the client's own words.
@@ -638,9 +612,8 @@ function injectExitPopup() {
     '<div class="rl-exit-popup">' +
       '<button class="rl-exit-close" aria-label="Close">\u00D7</button>' +
       '<h3>Before You Go\u2014</h3>' +
-      '<p>The 0% capital gains rate is available only to Act 60 applications filed by December 31, 2026. A 30-minute call is all it takes to find out if you qualify and start the process.</p>' +
-      '<a href="' + bookUrl + '" class="rl-exit-cta">Book Your Free Strategy Call</a>' +
-      '<span class="rl-exit-urgency"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-2px;margin-right:2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5l3 2"></path></svg> Applications filed from 2027 receive 4%</span>' +
+      '<p>Have a question about your situation? Start with a free 30-minute initial consultation.</p>' +
+      '<a href="' + bookUrl + '" class="rl-exit-cta">Book a Free Initial Consultation</a>' +
     '</div>';
 
   document.body.appendChild(overlay);
@@ -886,7 +859,7 @@ function autoLinkAct60() {
 function updateStickyCTA() {
   if (PATH !== '/act-60-tax-incentives') return;
   var bookBtn = document.querySelector('.rl-sticky-cta .rl-sticky-book span');
-  if (bookBtn) bookBtn.textContent = 'Book Act 60 Call';
+  if (bookBtn) bookBtn.textContent = 'Free Consultation';
 }
 
 /* ===== BOOT ===== */
@@ -903,7 +876,7 @@ function run() {
     injectAct60Sections();
     injectPersonaPages();
     injectPageCTAs();
-    injectExitPopup();
+    /* injectExitPopup(); — retired 2026-12-21: its only message was the Dec 31, 2026 filing deadline (Hans). */
     injectWhatsApp();
     updateStickyCTA();
     autoLinkAct60();
@@ -924,6 +897,8 @@ if (!window.__rlCallBarBound) {
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(syncCallBannerOffset);
   }
+  /* The logo image sets the header's height once it has loaded. */
+  window.addEventListener('load', syncCallBannerOffset);
 }
 
 if (document.readyState === 'loading') {

@@ -42,47 +42,47 @@ var LEAD_MAGNETS = {
   },
   /* CPA-referred visitors on any page */
   cpa: {
-    heading_en: 'What Your Act 60 CPA Can\'t Do For You',
-    heading_es: 'Lo Que Su Contador de Ley 60 No Puede Hacer Por Usted',
-    desc_en: 'The 6 legal needs every Act 60 decree holder has — that only an attorney can address. Trusts, forced heirship, decree succession, and more.',
-    desc_es: 'Las 6 necesidades legales que todo decreto Ley 60 tiene — que solo un abogado puede atender.',
-    badge_en: 'CPA Clients',
-    badge_es: 'Clientes CPA',
-    btn_en: 'Book a Free Strategy Call',
-    btn_es: 'Agendar Consulta Gratis'
+    heading_en: 'Talk It Through with an Attorney',
+    heading_es: 'Hable con un abogado',
+    desc_en: 'Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.',
+    desc_es: 'Comience con una consulta inicial gratuita de 30 minutos. Le escuchamos, contestamos sus preguntas y le explicamos sus opciones.',
+    badge_en: 'Free Consultation',
+    badge_es: 'Consulta gratuita',
+    btn_en: 'Book a Free Initial Consultation',
+    btn_es: 'Reserve su consulta inicial gratuita'
   },
   /* Act 38-2026 / other Act 60 pages (resource center, residency test, etc.) */
   act38: {
-    heading_en: 'Estate Planning After the 2055 Extension',
-    heading_es: 'Planificación Sucesoral Tras la Extensión al 2055',
-    desc_en: 'Act 38-2026 extended Act 60 to 2055. Is your estate plan ready for a 30-year horizon? Review it with an attorney in a free strategy call.',
-    desc_es: 'La Ley 38-2026 extendió la Ley 60 hasta 2055. ¿Está listo su plan sucesoral para un horizonte de 30 años? Revíselo con un abogado en una consulta gratuita.',
-    badge_en: 'Act 38-2026',
-    badge_es: 'Ley 38-2026',
-    btn_en: 'Book a Free Strategy Call',
-    btn_es: 'Agendar Consulta Gratis'
+    heading_en: 'Talk It Through with an Attorney',
+    heading_es: 'Hable con un abogado',
+    desc_en: 'Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.',
+    desc_es: 'Comience con una consulta inicial gratuita de 30 minutos. Le escuchamos, contestamos sus preguntas y le explicamos sus opciones.',
+    badge_en: 'Free Consultation',
+    badge_es: 'Consulta gratuita',
+    btn_en: 'Book a Free Initial Consultation',
+    btn_es: 'Reserve su consulta inicial gratuita'
   },
   /* Pre-move checklist for homepage and general pages */
   premove: {
     heading_en: 'Moving to Puerto Rico? Plan the Legal Side First',
     heading_es: '¿Se Muda a Puerto Rico? Planifique lo Legal Primero',
-    desc_en: 'There are legal steps before, during, and after your move — estate plan, business structure, compliance. Walk through yours in a free 30-minute strategy call.',
-    desc_es: 'Hay pasos legales antes, durante y después de su mudanza — plan sucesoral, estructura de negocio y cumplimiento. Repáselos en una consulta gratuita de 30 minutos.',
+    desc_en: 'There are legal steps before, during, and after your move — estate plan, business structure, compliance. Walk through yours in a free 30-minute initial consultation.',
+    desc_es: 'Hay pasos legales antes, durante y después de su mudanza — plan sucesoral, estructura de negocio y cumplimiento. Repáselos en una consulta inicial gratuita de 30 minutos.',
     badge_en: 'Moving to PR?',
     badge_es: '¿Mudándose a PR?',
-    btn_en: 'Book a Free Strategy Call',
-    btn_es: 'Agendar Consulta Gratis'
+    btn_en: 'Book a Free Initial Consultation',
+    btn_es: 'Reserve su consulta inicial gratuita'
   },
   /* Default trust planning checklist */
   default: {
     heading_en: 'Puerto Rico Legal Insights',
     heading_es: 'Estrategias Legales de Puerto Rico',
-    desc_en: 'Estate planning, trusts, and Act 60 strategies for Puerto Rico. Prefer to talk it through? Your first strategy call is free.',
-    desc_es: 'Planificación patrimonial, fideicomisos y Ley 60 en Puerto Rico. ¿Prefiere hablarlo? Su primera consulta es gratis.',
+    desc_en: 'Estate planning, trusts, and business law in Puerto Rico. Prefer to talk it through? Your first 30-minute consultation is free.',
+    desc_es: 'Planificación patrimonial, fideicomisos y derecho comercial en Puerto Rico. ¿Prefiere hablarlo? Su primera consulta de 30 minutos es gratis.',
     badge_en: 'Free Consultation',
-    badge_es: 'Consulta Gratis',
-    btn_en: 'Book a Free Strategy Call',
-    btn_es: 'Agendar Consulta Gratis'
+    badge_es: 'Consulta gratuita',
+    btn_en: 'Book a Free Initial Consultation',
+    btn_es: 'Reserve su consulta inicial gratuita'
   }
 };
 
@@ -113,7 +113,7 @@ function getMagnetCTA(magnet) {
   }
   return {
     url: IS_ES ? '/espanol-cita' : '/calendly',
-    text: IS_ES ? 'Agendar Consulta Gratis' : 'Book a Free Strategy Call',
+    text: IS_ES ? 'Reserve su consulta inicial gratuita' : 'Book a Free Initial Consultation',
     isDownload: false
   };
 }
@@ -271,16 +271,32 @@ function injectSlideInCTA() {
     popup.classList.add('rl-slide-cta-visible');
   }
 
-  var scrollTimer = setTimeout(showPopup, 45000);
+  /* The slide-in carries the same offer as the footer bar (.rl-footer-signup).
+     Once the reader has reached that bar, or the footer below it, the slide-in
+     is a duplicate sitting on top of it — so step aside there, and never open
+     for the first time at the bottom of the page. (Dec 25 2026) */
+  function nearFooterOffer() {
+    var bar = document.querySelector('.rl-footer-signup') || document.querySelector('footer');
+    if (!bar) return false;
+    return bar.getBoundingClientRect().top < window.innerHeight - 40;
+  }
+  function syncWithFooter() {
+    if (!popup.parentNode) return;
+    popup.classList.toggle('rl-slide-cta-tucked', nearFooterOffer());
+  }
+
+  var scrollTimer = setTimeout(function() { if (!nearFooterOffer()) showPopup(); }, 45000);
 
   window.addEventListener('scroll', function onScroll() {
+    syncWithFooter();
+    if (shown) return;
     var scrollPct = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
-    if (scrollPct > 0.5) {
+    if (scrollPct > 0.5 && !nearFooterOffer()) {
       clearTimeout(scrollTimer);
       showPopup();
-      window.removeEventListener('scroll', onScroll);
     }
-  });
+  }, { passive: true });
+  window.addEventListener('resize', syncWithFooter);
 }
 
 /* ===== INLINE CTA (Act 60 landing pages only) =====

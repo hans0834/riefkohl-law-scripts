@@ -11,6 +11,10 @@ try { if (window.self !== window.top && window.top.location.pathname.indexOf('/c
   if (!/^\/blog\/[a-z0-9]/.test(path)) return;
   // Don't run on the blog listing page itself
   if (path === '/blog' || path === '/blog/') return;
+  /* ...nor on category/tag listings: they matched the post pattern above, so
+     each listing got a stray reading-time badge and a "related posts" box
+     injected into the site footer (white links on a cream box). Dec 25 2026 */
+  if (/^\/blog\/(category|tag)\//.test(path)) return;
 
   // Wait for DOM ready
   function ready(fn) {

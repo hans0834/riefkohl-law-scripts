@@ -1958,6 +1958,175 @@ function removeRawPostEntries() {
    compliance article, /resources/ley-60-guia-inversionistas). */
 var ACT60_NATIVE_REWRITE = (path === '/act-60-tax-incentives');
 
+/* ================================================
+   37. RETIRED ACT 60 DEADLINE CONTENT STILL TYPED INTO NATIVE BLOCKS
+   Hans, Dec 26 2026: remove the "December 31, 2026 filing date" callout on
+   the two Act 60 pages and the in-text pointers to the three retired deadline
+   pages (filing-date guide, savings calculator, Spanish deadline page).
+   Those pages now redirect, so a pointer to them leads nowhere new, and on
+   /act-60-tax-incentives it led back to the same page.
+   What this removes, in <main> only:
+     (a) the callout <blockquote> on /act-60-tax-incentives and /espanol-ley-60;
+     (b) a list item that begins with a link to a retired page;
+     (c) the one sentence that points to a retired page ("See ...", "Run your
+         numbers on ..."). If that sentence also carries a link worth keeping
+         before the retired one, it is cut after the kept link instead.
+   Anything that does not fit those shapes is left alone (the link still
+   works through the redirect). The explanation of the law itself (0% vs 4%
+   by filing date) is not touched.
+   The text is still in the Squarespace blocks; delete it there, then delete
+   this section.
+   ================================================ */
+var RETIRED_DEADLINE_SLUGS = [
+  'act-60-filing-date-vs-move-date-deadline',
+  'act-60-savings-calculator',
+  'ley-60-fecha-limite-2026'
+];
+
+function retireDeadlineCalloutsAndLinks() {
+  var main = document.querySelector('main') || document.getElementById('page');
+  if (!main) return;
+  /* The retired pages themselves redirect; the /resources hub cards are
+     handled by retireDeadlineToolkit() in resources-fix.js. */
+  if (path === '/resources') return;
+  for (var rs = 0; rs < RETIRED_DEADLINE_SLUGS.length; rs++) {
+    if (path.indexOf(RETIRED_DEADLINE_SLUGS[rs]) !== -1) return;
+  }
+
+  function isRetired(a) {
+    var h = a.getAttribute('href') || '';
+    for (var i = 0; i < RETIRED_DEADLINE_SLUGS.length; i++) {
+      if (h.indexOf(RETIRED_DEADLINE_SLUGS[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  /* (a) the filing-date callout */
+  if (path === '/act-60-tax-incentives' || path === '/espanol-ley-60') {
+    var quotes = main.querySelectorAll('blockquote');
+    for (var q = 0; q < quotes.length; q++) {
+      var lead = (quotes[q].textContent || '').replace(/^[\s\u200b-\u200d\ufeff]+/, '');
+      if (/^(The December 31, 2026 filing date|La fecha de radicaci\u00f3n del 31 de diciembre de 2026)/.test(lead) &&
+          quotes[q].parentNode) {
+        quotes[q].parentNode.removeChild(quotes[q]);
+      }
+    }
+  }
+
+  /* (b) + (c) pointers to the retired pages */
+  function removePointer(a) {
+    var li = a.closest('li');
+    if (li && main.contains(li)) {
+      var pre = document.createRange();
+      pre.setStart(li, 0);
+      pre.setEndBefore(a);
+      if (!/\S/.test(pre.toString())) {
+        var list = li.parentNode;
+        list.removeChild(li);
+        if (list && list.parentNode && !list.querySelector('li')) list.parentNode.removeChild(list);
+        return true;
+      }
+    }
+
+    var block = a.closest('p, li, td, dd');
+    if (!block || !main.contains(block)) return false;
+
+    /* Flatten the block's text so sentence limits can be found across nodes. */
+    var nodes = [], starts = [], text = '';
+    var tw = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null, false), n;
+    while ((n = tw.nextNode())) { nodes.push(n); starts.push(text.length); text += n.nodeValue; }
+    function span(el) {
+      var s = -1, e = -1;
+      for (var i = 0; i < nodes.length; i++) {
+        if (el.contains(nodes[i])) {
+          if (s < 0) s = starts[i];
+          e = starts[i] + nodes[i].nodeValue.length;
+        }
+      }
+      return s < 0 ? null : [s, e];
+    }
+    var sp = span(a);
+    if (!sp) return false;
+    var links = block.querySelectorAll('a[href]');
+
+    /* Start of the sentence that holds the link. */
+    var sStart = 0, m, startRe = /[.!?\u2026]["'\u201d\u2019)\]]*\s+/g, head = text.slice(0, sp[0]);
+    while ((m = startRe.exec(head))) sStart = m.index + m[0].length;
+
+    /* End of that sentence; never stop inside another retired link. */
+    var sEnd, from = sp[1], moved, k, ls;
+    do {
+      moved = false;
+      var em = /[.!?\u2026]["'\u201d\u2019)\]]*(?=\s|$)/.exec(text.slice(from));
+      sEnd = em ? from + em.index + em[0].length : text.length;
+      for (k = 0; k < links.length; k++) {
+        if (!isRetired(links[k])) continue;
+        ls = span(links[k]);
+        if (ls && ls[0] < sEnd && ls[1] > sEnd) { from = ls[1]; moved = true; }
+      }
+    } while (moved);
+
+    /* Links worth keeping inside the sentence. */
+    var delStart = sStart, keptEnd = -1, keptEl = null, linkChars = 0;
+    for (k = 0; k < links.length; k++) {
+      ls = span(links[k]);
+      if (!ls || ls[1] <= sStart || ls[0] >= sEnd) continue;
+      if (isRetired(links[k])) { linkChars += ls[1] - ls[0]; continue; }
+      if (ls[0] > sp[0]) return false;            /* a kept link after the retired one: leave it all */
+      if (ls[1] > keptEnd) { keptEnd = ls[1]; keptEl = links[k]; }
+    }
+    if (keptEnd >= 0) delStart = keptEnd;
+    /* A pointer sentence is short. Anything longer is not one: leave it. */
+    if ((sEnd - delStart) - linkChars > 200) return false;
+
+    /* Turn text offsets into a DOM range. At a node boundary the start goes to
+       the end of the earlier node and the end to the start of the later one,
+       so a link that is wholly inside the range is removed whole. */
+    var r = document.createRange(), i, set = false;
+    if (keptEl) { r.setStartAfter(keptEl); set = true; }
+    for (i = 0; !set && i < nodes.length; i++) {
+      if (delStart >= starts[i] && delStart <= starts[i] + nodes[i].nodeValue.length && delStart > 0) {
+        r.setStart(nodes[i], delStart - starts[i]); set = true; break;
+      }
+    }
+    if (!set) r.setStart(block, 0);
+    set = false;
+    for (i = nodes.length - 1; i >= 0; i--) {
+      if (sEnd >= starts[i] && sEnd <= starts[i] + nodes[i].nodeValue.length && sEnd < text.length) {
+        r.setEnd(nodes[i], sEnd - starts[i]); set = true; break;
+      }
+    }
+    if (!set) r.setEnd(block, block.childNodes.length);
+    r.deleteContents();
+    if (keptEnd >= 0) r.insertNode(document.createTextNode('.'));
+
+    /* Tidy: empty leftovers, trailing space, an emptied block. */
+    var left = block.querySelectorAll('a, strong, em, b, i, span');
+    for (i = left.length - 1; i >= 0; i--) {
+      if (!left[i].firstChild && left[i].parentNode) left[i].parentNode.removeChild(left[i]);
+    }
+    var last = block.lastChild;
+    while (last && last.nodeType === 3 && !/\S/.test(last.nodeValue)) {
+      block.removeChild(last);
+      last = block.lastChild;
+    }
+    if (last && last.nodeType === 3) last.nodeValue = last.nodeValue.replace(/\s+$/, '');
+    if (!/\S/.test(block.textContent || '') && block.parentNode) block.parentNode.removeChild(block);
+    return true;
+  }
+
+  for (var guard = 0; guard < 60; guard++) {
+    var target = null, all = main.querySelectorAll('a[href]');
+    for (var j = 0; j < all.length; j++) {
+      if (isRetired(all[j]) && !all[j].hasAttribute('data-rl-retired-kept')) { target = all[j]; break; }
+    }
+    if (!target) break;
+    var ok = false;
+    try { ok = removePointer(target); } catch (e) { ok = false; }
+    if (!ok && target.parentNode) target.setAttribute('data-rl-retired-kept', '');
+  }
+}
+
 function runLegalFixes() {
   fixULLCA();
   if (!ACT60_NATIVE_REWRITE) {
@@ -2025,6 +2194,8 @@ function runLegalFixes() {
   removeRawPostEntries();
   /* 36. Native "strategy call" wording -> "initial consultation" */
   renameStrategyCallOffers();
+  /* 37. Retired Act 60 deadline callout and pointers to the retired pages */
+  retireDeadlineCalloutsAndLinks();
 }
 
 /* Run on DOMContentLoaded and again after a delay for dynamic content */

@@ -1,0 +1,80 @@
+a 39 43
+  } catch (e) { /* never break the site */ }
+})();
+
+/* ============================================================================
+{{3}}RETIRED ACT 60 DEADLINE PAGES  {{U+2014}}  added 2026-12-25
+{{3}}Hans retired the Dec 31, 2026 filing-deadline marketing on Dec 21, 2026 and
+{{3}}chose to unpublish these three pages with 301 redirects. The 301s are set in
+{{3}}Squarespace (Settings > Developer Tools > URL Mappings) and that needs a
+{{3}}Squarespace sign-in; until it is done the pages are still served. This sends
+{{3}}visitors to the destination the 301 will use, and marks the page noindex so
+{{3}}it drops out of search in the meantime.
+
+{{3}}DELETE THIS BLOCK once the pages are unpublished and the URL mappings exist.
+{{3}}Safety: same rules as the staging guard above. Never redirects the editor or
+{{3}}a logged-in author, and can never throw. Bypass: append ?noretireredirect=1
+{{3}}========================================================================== */
+(function () {
+  try {
+{{4}}var RETIRED = {
+{{6}}'/resources/act-60-filing-date-vs-move-date-deadline': '/act-60-tax-incentives',
+{{6}}'/resources/act-60-savings-calculator': '/act-60-tax-incentives',
+{{6}}'/resources/ley-60-fecha-limite-2026': '/espanol-ley-60'
+{{4}}};
+{{4}}var here = location.pathname.replace(/\/+$/, '');
+{{4}}var dest = RETIRED[here];
+{{4}}if (!dest) return;
+
+{{4}}if (!document.querySelector('meta[name="robots"][data-retired-page]')) {
+{{6}}var m = document.createElement('meta');
+{{6}}m.setAttribute('name', 'robots');
+{{6}}m.setAttribute('content', 'noindex, follow');
+{{6}}m.setAttribute('data-retired-page', '1');
+{{6}}(document.head || document.documentElement).appendChild(m);
+{{4}}}
+
+{{4}}if (/[?&]noretireredirect=1/.test(location.search)) return;{{8}}// explicit bypass
+{{4}}if (window.self !== window.top) return;{{28}}// editor renders in an iframe
+{{4}}try {
+{{6}}var ctx = window.Static && window.Static.SQUARESPACE_CONTEXT;
+{{6}}if (ctx && ctx.authenticatedAccount) return;{{21}}// logged-in author
+{{4}}} catch (e) {}
+
+{{4}}location.replace(dest);
+s 85 130
+strategy call
+30-minute consultation
+s 107 84
+strategy call
+30-minute initial consultation
+c 123 123 1
+{{4}}meta: 'Book a free 30-minute initial consultation with Riefkohl Law. Discuss your Puerto Rico trust, estate plan, or business matter. No obligation.',
+s 230 266
+strategy call
+30-minute initial consultation
+c 243 243 1
+{{4}}meta: 'Puerto Rico Act 60 attorney: 4% corporate rate for export-services and software firms, investor decrees, compliance and IRS defense. Flat-fee pricing.',
+s 253 365
+may still{{U+0020}}
+
+s 407 163
+strategy call
+consultation
+s 939 164
+strategy call
+consultation
+s 1268 149
+strategy call
+consultation
+d 2095 2128
+d 2158 2217
+c 2466 2466 1
+{{4}}meta: 'Every requirement to qualify for and keep an Act 60 decree {{U+2014}} bona fide residency, the home purchase, the $10K donation, and annual reporting.',
+c 2501 2501 1
+{{4}}meta: 'Todos los requisitos para cualificar y conservar un decreto de Ley 60 {{U+2014}} residencia bona fide, compra de vivienda, donaci{{U+00F3}}n e informes anuales.',
+c 3405 3405 2
+  /* Colours for the navy footer (was #706b62 on #16213E, unreadable). Dec 25 2026 */
+  disc.style.cssText = 'max-width:880px;margin:8px auto 0;padding:20px 28px 24px;border-top:1px solid rgba(191,163,93,.28);text-align:center;font-size:.75rem;color:rgba(255,255,255,.6);line-height:1.5;';
+c 3858 3859 1
+  /* Act 60 deadline EN{{U+2194}}ES pair removed 2026-12-21: both pages unpublished and 301-redirected (Hans). */

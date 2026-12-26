@@ -1,0 +1,91 @@
+c 28 28 1
+  var ctaText = IS_ES ? 'Consulta gratuita' : 'Free Consultation';
+a 65 16
+  syncHeaderHeight();
+}
+
+/* The site header is position:absolute, so a panel we inject at the very top
+{{3}}of the page (the Act 60 hero) starts underneath it: on /act-60-tax-incentives
+{{3}}the hero's badge and headline were hidden behind the logo and navigation.
+{{3}}Publish the header's height so such panels can pad themselves clear of it
+{{3}}(.rl-act60-hero in all-styles.css). 0px when the header is in normal flow.
+{{3}}(Dec 25 2026) */
+function syncHeaderHeight() {
+  var header = document.querySelector('header.header') || document.querySelector('#header');
+  var hh = 0;
+  if (header && window.getComputedStyle(header).position === 'absolute') {
+{{4}}hh = Math.ceil(header.getBoundingClientRect().height);
+  }
+  document.documentElement.style.setProperty('--rl-header-h', hh + 'px');
+c 176 176 1
+{{8}}'name': 'Book a Free Initial Consultation',
+c 218 218 1
+{{6}}btn: IS_ES ? 'Reserve su consulta inicial gratuita' : 'Book a Free Initial Consultation',
+c 223 223 1
+{{6}}body: 'Puerto Rico\'s residency tests have specific safe harbors and traps for newcomers. Start with a free 30-minute initial consultation.',
+c 224 224 1
+{{6}}btn: 'Book a Free Initial Consultation',
+c 230 230 1
+{{6}}btn: 'Book a Free Initial Consultation',
+c 236 236 1
+{{6}}btn: 'Book a Free Initial Consultation',
+c 242 242 1
+{{6}}btn: 'Book a Free Initial Consultation',
+c 248 248 1
+{{6}}btn: 'Book a Free Initial Consultation',
+s 261 39
+strategy call
+initial consultation
+c 262 262 1
+{{6}}btn: 'Book a Free Initial Consultation',
+s 267 39
+strategy call
+initial consultation
+c 268 268 1
+{{6}}btn: 'Book a Free Initial Consultation',
+c 273 273 1
+{{6}}body: 'Our articles provide general guidance, but every situation is different. Get personalized advice in a free 30-minute initial consultation.',
+c 274 274 1
+{{6}}btn: 'Book a Free Initial Consultation',
+s 279 40
+30-minute strategy call
+free 30-minute initial consultation
+c 280 280 1
+{{6}}btn: 'Book a Free Initial Consultation',
+c 323 323 1
+{{4}}var dismissedAt = parseInt(localStorage.getItem('rlUrgency3Dismissed') || '0', 10);
+c 333 335 1
+{{4}}'<span>Puerto Rico\u2019s new trust law takes effect <strong>Jan 30, 2027</strong> ' +
+c 338 340 1
+{{4}}'<span>La nueva ley de fideicomisos entra en vigor el <strong>30 de enero de 2027</strong> ' +
+c 346 346 1
+  banner.setAttribute('aria-label', es ? 'Aviso legal' : 'Legal notice');
+c 356 356 1
+{{4}}try { localStorage.setItem('rlUrgency3Dismissed', String(Date.now())); } catch (e) {}
+c 414 414 1
+{{6}}'<a href="' + bookUrl + '" class="rl-act60-hero-cta">Book a Free 30-Minute Initial Consultation</a>' +
+d 416 416
+c 451 451 1
+{{6}}'<h3>Have Questions About Your Situation?</h3>' +
+c 452 452 1
+{{6}}'<p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p>' +
+c 453 453 1
+{{6}}'<a href="' + bookUrl + '">Book a Free Initial Consultation</a>';
+c 485 485 1
+{{8}}'<a href="' + bookUrl + '" class="rl-act60-persona-cta">Book a Free Initial Consultation</a>' +
+c 490 490 1
+{{8}}'<p class="rl-act60-persona-rate">Preferential Rates on Capital Gains, Interest &amp; Dividends</p>' +
+c 497 497 1
+{{8}}'<a href="' + bookUrl + '" class="rl-act60-persona-cta">Book a Free Initial Consultation</a>' +
+c 541 578 1
+  // --- RATE COMPARISON (#19) removed 2026-12-21: Dec 31, 2026 filing-deadline marketing retired (Hans). ---
+c 641 643 2
+{{6}}'<p>Have a question about your situation? Start with a free 30-minute initial consultation.</p>' +
+{{6}}'<a href="' + bookUrl + '" class="rl-exit-cta">Book a Free Initial Consultation</a>' +
+c 889 889 1
+  if (bookBtn) bookBtn.textContent = 'Free Consultation';
+c 906 906 1
+{{4}}/* injectExitPopup(); {{U+2014}} retired 2026-12-21: its only message was the Dec 31, 2026 filing deadline (Hans). */
+a 926 2
+  /* The logo image sets the header's height once it has loaded. */
+  window.addEventListener('load', syncCallBannerOffset);

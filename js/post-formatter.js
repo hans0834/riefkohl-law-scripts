@@ -192,10 +192,27 @@ try { if (window.self !== window.top && window.top.location.pathname.indexOf('/c
     return 'trusts'; // default
   }
 
+  /* Language of the post, decided once from the post's own text.
+     (The old test looked for accented letters in the first 500 characters of the
+     whole page, which always include the "ESPA\u00d1OL" menu link, so every English
+     post was labelled in Spanish: "min de lectura", "En este art\u00edculo",
+     og:locale es_PR, inLanguage "es".) Counts common function words, the same
+     test the default disclaimer below uses. */
+  var rlPostIsSpanish = null;
   function isSpanish() {
-    var title = document.title || '';
-    var body = document.body.innerText.substring(0, 500);
-    return /ñ|ó|é|á|ú|í|decisión|tribunal|fideicomiso|sucesoral|planificación/i.test(title + body);
+    if (rlPostIsSpanish !== null) return rlPostIsSpanish;
+    if (/^es/i.test(document.documentElement.lang || '')) { rlPostIsSpanish = true; return true; }
+    var area = document.querySelector('.blog-item-content-wrapper') ||
+               document.querySelector('article .entry-content') ||
+               document.querySelector('.blog-item-content');
+    if (!area) return false;   /* not decided yet: do not cache */
+    var title = document.querySelector('.blog-item-title, h1.entry-title');
+    var text = ' ' + ((title && title.textContent) || '') + ' ' + (area.textContent || '').substring(0, 4000) + ' ';
+    text = text.replace(/\s+/g, '  ');
+    var esHits = (text.match(/\s(el|la|los|las|que|del|para|una|por|con)\s/gi) || []).length;
+    var enHits = (text.match(/\s(the|and|that|with|for|this|was|of|to)\s/gi) || []).length;
+    rlPostIsSpanish = esHits > enHits;
+    return rlPostIsSpanish;
   }
 
   /* Build related posts HTML for the current post */

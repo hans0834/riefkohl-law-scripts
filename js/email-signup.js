@@ -341,25 +341,24 @@ function injectInlineCTA() {
     '<div style="flex:1 1 320px;min-width:0;">' + badgeHtml + headHtml + descHtml + '</div>' +
     btnHtml;
 
-  /* Squarespace fluid-engine pages render the entire body inside a single
-   * <section> containing a CSS-grid .fluid-engine div. Inserting a sibling
-   * of fe-blocks inside the grid would break the grid-area layout, so we
-   * insert the magnet INTO the .content wrapper, immediately after the
-   * .fluid-engine. That puts it visually after the page body and before
-   * the rl-crosslinks (which are appended to the same .content). */
-  var content = document.querySelector('article .content-wrapper > .content') ||
-                document.querySelector('article .content');
-  if (!content) {
-    var article = document.querySelector('article');
-    if (article) article.insertBefore(box, article.firstChild);
+  /* Place the block at the end of <main>, after the page body and before the
+   * practice-area links (.rl-crosslinks), whichever of the two scripts runs
+   * first. (Until Dec 26 2026 it went inside the section's .content, after
+   * the .fluid-engine wrapper. That wrapper is height:100% of a stretched
+   * flex item, so anything placed after it is pushed below the bottom of the
+   * section by its own height and drawn on top of what follows: here, the
+   * start of "Who Is Act 60 For?".) */
+  var main = document.querySelector('main#page') || document.querySelector('main');
+  if (main) {
+    var links = null;
+    for (var c = main.lastElementChild; c; c = c.previousElementSibling) {
+      if (c.classList && c.classList.contains('rl-crosslinks')) { links = c; break; }
+    }
+    main.insertBefore(box, links);
     return;
   }
-  var fluidEngine = content.querySelector('.fluid-engine');
-  if (fluidEngine && fluidEngine.parentElement === content) {
-    content.insertBefore(box, fluidEngine.nextSibling);
-  } else {
-    content.appendChild(box);
-  }
+  var article = document.querySelector('article');
+  if (article) article.appendChild(box);
 }
 
 /* ===== BOOT ===== */

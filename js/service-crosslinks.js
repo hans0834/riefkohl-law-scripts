@@ -111,9 +111,16 @@ try { if (window.self !== window.top && window.top.location.pathname.indexOf('/c
 
     section.innerHTML = h;
 
-    var target = document.querySelector("article .content-wrapper > .content") ||
+    /* Append at the end of <main>, after the page's last section.
+       (Until Dec 26 2026 the box went inside the first section's .content.
+       That element sits in a flex row and its first child is height:100%, so
+       the box was pushed below the bottom of the section by its own height
+       and drawn on top of the navy call-to-action panel that follows <main>
+       on every one of these pages.) */
+    var target = document.querySelector("main#page") ||
+      document.querySelector("main") ||
+      document.querySelector("article .content-wrapper > .content") ||
       document.querySelector("article .content") ||
-      document.querySelector("main .content") ||
       document.querySelector(".content");
 
     if (target) target.appendChild(section);

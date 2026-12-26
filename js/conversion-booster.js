@@ -369,31 +369,29 @@ function injectUrgencyBanner() {
     if (banner.parentNode) banner.parentNode.removeChild(banner);
   });
 
-  // Insert at the top of the first content section so it clears the
-  // absolutely-positioned site header at every viewport width. (Inserting
-  // next to the call banner rendered it underneath the logo.)
-  // Squarespace renamed the sections container (#sections -> article#page-regions),
-  // so match on .page-section alone — anchoring on the old id silently dropped the
-  // banner into the fallback branch, where it overlapped the logo.
-  // Blog posts have no .page-section wrapper — target the post body instead,
-  // where the banner sits below the post header and clears the site header too.
-  var firstContent = document.querySelector('.page-section .sqs-html-content') ||
-                     document.querySelector('.blog-item-content-wrapper') ||
-                     document.querySelector('article .entry-content');
-  if (firstContent) {
-    firstContent.insertBefore(banner, firstContent.firstChild);
-  } else {
-    var callBanner = document.querySelector('.rl-call-banner');
-    if (callBanner && callBanner.nextSibling) {
-      callBanner.parentNode.insertBefore(banner, callBanner.nextSibling);
-    } else {
-      var header = document.querySelector('header') || document.querySelector('.header');
-      if (header && header.nextSibling) {
-        header.parentNode.insertBefore(banner, header.nextSibling);
-      }
-    }
-  }
-
+  // Insert at the top of the page's own content so the banner clears the
+  // absolutely-positioned site header at every viewport width.
+  // Search inside <main> only. The footer is also made of .page-section blocks
+  // with a text block, and on pages whose body is a Code block, a blog post or a
+  // script-built article (most /resources and /blog pages, privacy policy,
+  // disclaimer) the footer's text block was the first match, so the banner was
+  // rendered in the footer. Order: native text block, blog post body,
+  // script-built article, Code block. No place in <main> = no banner (the old
+  // fallbacks put it under the logo).
+  var bannerMain = document.querySelector('main') || document.getElementById('page');
+  var firstContent = bannerMain && (
+    bannerMain.querySelector('.page-section .sqs-html-content') ||
+    bannerMain.querySelector('.blog-item-content-wrapper') ||
+    bannerMain.querySelector('article .entry-content') ||
+    bannerMain.querySelector('.rl-sub, .rl-article-body') ||
+    bannerMain.querySelector('.page-section .sqs-block-code .sqs-block-content'));
+  if (!firstContent) return;
+  /* Article styles colour <strong> dark and embolden links; keep the banner's own look. */
+  var bannerStrong = banner.querySelectorAll('strong');
+  for (var bsi = 0; bsi < bannerStrong.length; bsi++) bannerStrong[bsi].style.setProperty('color', 'inherit', 'important');
+  var bannerLinks = banner.querySelectorAll('a');
+  for (var bli = 0; bli < bannerLinks.length; bli++) bannerLinks[bli].style.setProperty('font-weight', '400', 'important');
+  firstContent.insertBefore(banner, firstContent.firstChild);
   // Inside .sqs-html-content, Squarespace's own body-link rule carries
   // !important at a higher specificity than anything we can reasonably write,
   // and would render the link navy-on-navy. Pin it on the element instead.

@@ -1,5 +1,0 @@
-a 13 4
-  /* ...nor on category/tag listings: they matched the post pattern above, so
-{{5}}each listing got a stray reading-time badge and a "related posts" box
-{{5}}injected into the site footer (white links on a cream box). Dec 25 2026 */
-  if (/^\/blog\/(category|tag)\//.test(path)) return;

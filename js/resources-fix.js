@@ -54,7 +54,7 @@ var PAGES = {
   +'<div class="rl-faq"><button class="rl-faq-q" aria-expanded="false">What types of powers of attorney should I have?</button>'
   +'<div class="rl-faq-a"><p>In Puerto Rico, it is advisable to have both a general durable power of attorney (<em>poder general duradero</em>) for financial matters and a healthcare directive or power of attorney for medical decisions. These documents ensure that trusted individuals can manage your affairs if you become incapacitated, without requiring court intervention.</p></div></div>'
 
-  +'<div class="rl-sub-cta"><p><strong>Have more questions?</strong></p><p>Schedule a consultation to discuss your estate planning needs.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Have more questions?</strong></p><p>Schedule a consultation to discuss your estate planning needs.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -92,7 +92,7 @@ var PAGES = {
   +'<p>Most comprehensive estate plans in Puerto Rico include both a will and a trust. The will serves as a safety net for assets not held in trust, while the trust handles the bulk of the estate planning objectives\u2014privacy, probate avoidance, and asset protection. The right combination depends on your family structure, assets, and goals.</p>'
 
   +'<div style="background:#f8f6f0;border-left:4px solid #bfa35d;padding:16px 20px;margin:24px 0;border-radius:0 8px 8px 0;"><p style="margin:0 0 8px;font-size:.88rem;"><strong>Related articles from our Trust Law Series:</strong></p><ul style="margin:0;padding:0 0 0 18px;font-size:.85rem;"><li><a href="/resources/trust-vs-will-puerto-rico" style="color:#a68c42;">Trust vs. Will: Which Do You Need?</a> \u2014 Side-by-side comparison under PR law</li><li><a href="/resources/modifying-irrevocable-trusts" style="color:#a68c42;">Modifying &amp; Decanting Irrevocable Trusts</a> \u2014 When and how changes are possible</li><li><a href="/resources/family-trust-pitfalls" style="color:#a68c42;">Common Family Trust Mistakes</a> \u2014 Pitfalls to avoid in trust planning</li></ul></div>'
-  +'<div class="rl-sub-cta"><p><strong>Need help deciding?</strong></p><p>Our attorneys can evaluate your situation and recommend the best approach.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Need help deciding?</strong></p><p>Our attorneys can evaluate your situation and recommend the best approach.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -133,7 +133,7 @@ var PAGES = {
 
   +'<div style="background:#f8f6f0;border-left:4px solid #bfa35d;padding:16px 20px;margin:24px 0;border-radius:0 8px 8px 0;"><p style="margin:0 0 8px;font-size:.88rem;"><strong>Related articles:</strong></p><ul style="margin:0;padding:0 0 0 18px;font-size:.85rem;"><li><a href="/resources/forced-heirship-estate-plan" style="color:#a68c42;">How Forced Heirship Affects Your Estate Plan</a> \u2014 Strategies that work within the leg\u00edtima</li><li><a href="/resources/special-needs-trusts-medicaid" style="color:#a68c42;">Special Needs Trusts &amp; Medicaid Planning</a> \u2014 Protecting beneficiaries with disabilities</li><li><a href="/resources/ilits-and-slats" style="color:#a68c42;">ILITs and SLATs</a> \u2014 Advanced insurance and spousal trust strategies</li></ul></div>'
 
-  +'<div class="rl-sub-cta"><p><strong>Need to plan around forced heirship?</strong></p><p>Our team can help structure your estate to maximize flexibility while complying with Puerto Rico law.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Have questions about your situation?</strong></p><p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -179,7 +179,7 @@ var PAGES = {
 
   +'<div style="background:#f8f6f0;border-left:4px solid #bfa35d;padding:16px 20px;margin:24px 0;border-radius:0 8px 8px 0;"><p style="margin:0;font-size:.88rem;"><strong>See also:</strong> <a href="/resources/family-trust-pitfalls" style="color:#a68c42;font-weight:600;">Common Family Trust Mistakes \u2192</a> \u2014 Pitfalls trustees and families should avoid</p></div>'
 
-  +'<div class="rl-sub-cta"><p><strong>Serving as a trustee or executor?</strong></p><p>We can guide you through your fiduciary obligations and help you fulfill them properly.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Serving as a trustee or executor?</strong></p><p>We can guide you through your fiduciary obligations and help you fulfill them properly.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -218,7 +218,7 @@ var PAGES = {
   +'<li>Inconsistent residency documentation that undermines domicile claims</li></ul>'
 
   +'<div style="background:#f8f6f0;border-left:4px solid #bfa35d;padding:16px 20px;margin:24px 0;border-radius:0 8px 8px 0;"><p style="margin:0 0 8px;font-size:.88rem;"><strong>Related articles for Act 60 decree holders:</strong></p><ul style="margin:0;padding:0 0 0 18px;font-size:.85rem;"><li><a href="/resources/trust-taxation-act-60" style="color:#a68c42;">Trust Taxation &amp; Act 60 Benefits</a> \u2014 How trusts interact with Act 60 tax incentives</li><li><a href="/resources/foreign-trust-trap" style="color:#a68c42;">The Foreign Trust Trap</a> \u2014 Classification risks for mainland-created trusts</li><li><a href="/resources/mainland-trust-to-puerto-rico" style="color:#a68c42;">Migrating a Mainland Trust to Puerto Rico</a> \u2014 Steps and considerations for redomiciling</li></ul></div>'
-  +'<div class="rl-sub-cta"><p><strong>Act 60 decree holder?</strong></p><p>We specialize in helping decree holders build estate plans that protect their incentives.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Have questions about your situation?</strong></p><p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -251,7 +251,7 @@ var PAGES = {
 
   +'<p style="font-size:.85rem;color:#a8a298;font-style:italic;margin-top:24px;">This page provides general educational information about areas of law addressed in Puerto Rico case decisions. For analysis of specific cases and their impact, visit our <a href="/blog" style="color:#a68c42;">Blog</a>.</p>'
 
-  +'<div class="rl-sub-cta"><p><strong>Need case-specific guidance?</strong></p><p>Our attorneys can analyze how relevant decisions affect your legal situation.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Need case-specific guidance?</strong></p><p>Our attorneys can analyze how relevant decisions affect your legal situation.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -284,7 +284,7 @@ var PAGES = {
   +'<tr><td>Will Contest</td><td>Impugnaci\u00f3n de Testamento</td><td>A legal challenge to the validity of a will, typically based on capacity, undue influence, or formality defects.</td></tr>'
   +'</tbody></table>'
 
-  +'<div class="rl-sub-cta"><p><strong>Need bilingual legal counsel?</strong></p><p>Our team is fully bilingual and serves clients in both English and Spanish.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Need bilingual legal counsel?</strong></p><p>Our team is fully bilingual and serves clients in both English and Spanish.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -296,7 +296,7 @@ var PAGES = {
   +'<p>Estate planning is a collaborative process. Here is what you can expect when you work with our team, from the first conversation to the execution of your documents.</p>'
 
   +'<div class="rl-timeline">'
-  +'<div class="rl-step"><div class="rl-step-title">Step 1: Free Strategy Call</div><div class="rl-step-desc">We begin with a complimentary consultation to understand your goals, family situation, and assets. This call helps us determine the scope of your estate plan and provide an initial assessment.</div><div class="rl-step-time">Duration: 30\u201345 minutes</div></div>'
+  +'<div class="rl-step"><div class="rl-step-title">Step 1: Free Initial Consultation</div><div class="rl-step-desc">We begin with a free 30-minute initial consultation to understand your goals, family situation, and assets. This call helps us determine the scope of your estate plan and provide an initial assessment.</div><div class="rl-step-time">Duration: 30\u201345 minutes</div></div>'
 
   +'<div class="rl-step"><div class="rl-step-title">Step 2: Information Gathering</div><div class="rl-step-desc">After the initial consultation, we provide a questionnaire and checklist of documents we need\u2014asset inventories, existing estate documents, insurance policies, and family information. This stage ensures we have a complete picture of your situation.</div><div class="rl-step-time">Duration: 1\u20132 weeks (client-dependent)</div></div>'
 
@@ -313,7 +313,7 @@ var PAGES = {
   +'<div class="rl-step"><div class="rl-step-title">Ongoing: Periodic Review</div><div class="rl-step-desc">Life changes\u2014marriage, children, significant asset changes, new legislation\u2014may require updates to your plan. We recommend reviewing your estate plan every 3\u20135 years or whenever major life events occur.</div><div class="rl-step-time">Ongoing relationship</div></div>'
   +'</div>'
 
-  +'<div class="rl-sub-cta"><p><strong>Ready to get started?</strong></p><p>Begin with a free strategy call to discuss your estate planning needs.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Ready to get started?</strong></p><p>Begin with a free 30-minute initial consultation to discuss your estate planning needs.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 }
 
@@ -342,7 +342,7 @@ var PAGES = {
   +'<p>If your residency is challenged posthumously, your estate could be treated as domiciled in your prior state, triggering state estate tax. Your Puerto Rico trust structures may be recharacterized, and Act 60 income tax benefits could be clawed back.</p>'
   +'<p><strong>What to do:</strong> Maintain meticulous records of your presence in Puerto Rico: flight records, credit card statements, doctor visits, voter registration, community involvement. Instruct your estate planning attorney on where these records are stored.</p>'
   +'<div style="background:#f8f6f0;border-left:4px solid #bfa35d;padding:16px 20px;margin:24px 0;border-radius:0 8px 8px 0;"><p style="margin:0 0 8px;font-size:.88rem;"><strong>Related articles:</strong></p><ul style="margin:0;padding:0 0 0 18px;font-size:.85rem;"><li><a href="/resources/trust-taxation-act-60" style="color:#a68c42;">Trust Taxation &amp; Act 60 Benefits</a> \u2014 How trusts interact with Act 60 tax incentives</li><li><a href="/resources/mainland-trust-to-puerto-rico" style="color:#a68c42;">Migrating a Mainland Trust to Puerto Rico</a> \u2014 Steps for redomiciling your trust</li><li><a href="/resources/foreign-trust-trap" style="color:#a68c42;">The Foreign Trust Trap</a> \u2014 Classification risks for mainland-created trusts</li></ul></div>'
-  +'<div class="rl-sub-cta"><p><strong>Ready to review your estate plan?</strong></p><p>Schedule a free strategy call to discuss how your Act 60 decree interacts with your estate planning needs.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Have questions about your situation?</strong></p><p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -366,7 +366,7 @@ var PAGES = {
   +'<h2>When You Need Both</h2>'
   +'<p>A trust only controls assets transferred into it. A \u201cpour-over will\u201d acts as a safety net, directing any remaining assets into the trust at death. You also need a will to name guardians for minor children and designate an executor.</p>'
   +'<div style="background:#f8f6f0;border-left:4px solid #bfa35d;padding:16px 20px;margin:24px 0;border-radius:0 8px 8px 0;"><p style="margin:0;font-size:.88rem;"><strong>See also:</strong> <a href="/resources-wills-vs-trusts" style="color:#a68c42;font-weight:600;">Wills vs. Trusts in Puerto Rico \u2192</a> \u2014 Our resource guide with side-by-side overview</p></div>'
-  +'<div class="rl-sub-cta"><p><strong>Not sure which approach is right?</strong></p><p>We\u2019ll review your situation and recommend a plan that fits your assets and goals under Puerto Rico law.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Not sure which approach is right?</strong></p><p>We\u2019ll review your situation and recommend a plan that fits your assets and goals under Puerto Rico law.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -393,7 +393,7 @@ var PAGES = {
   +'<li><strong>Dual-will architecture</strong> separates Puerto Rico assets from non-PR assets.</li>'
   +'<li><strong>Life insurance</strong> proceeds are generally not part of the <em>leg\u00edtima</em> calculation.</li></ul>'
   +'<div style="background:#f8f6f0;border-left:4px solid #bfa35d;padding:16px 20px;margin:24px 0;border-radius:0 8px 8px 0;"><p style="margin:0;font-size:.88rem;"><strong>See also:</strong> <a href="/resources-forced-heirship" style="color:#a68c42;font-weight:600;">Forced Heirship (Leg\u00edtima) Resource Guide \u2192</a> \u2014 Overview with planning strategies and key changes under Ley 55-2020</p></div>'
-  +'<div class="rl-sub-cta"><p><strong>Need to update your estate plan for forced heirship?</strong></p><p>We help clients structure plans that respect the <em>leg\u00edtima</em> while maximizing flexibility.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Have questions about your situation?</strong></p><p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -416,7 +416,7 @@ var PAGES = {
   +'<h2>Timing Is Everything</h2>'
   +'<p>The most important variable is timing. Establish your trust <strong>before</strong> any claim arises. Transferring assets after a lawsuit is filed is almost certainly a fraudulent transfer. The lesson: establish your asset protection trust while the sun is shining.</p>'
   +'<div style="background:#f8f6f0;border-left:4px solid #bfa35d;padding:16px 20px;margin:24px 0;border-radius:0 8px 8px 0;"><p style="margin:0;font-size:.88rem;"><strong>Want the deep dive?</strong> Read our comprehensive analysis: <a href="/resources/asset-protection-trusts-pr" style="color:#a68c42;font-weight:600;">Asset Protection Trusts Under the PR Trust Act \u2192</a></p></div>'
-  +'<div class="rl-sub-cta"><p><strong>Ready to protect your assets?</strong></p><p>We design irrevocable trusts under Law 219-2012 tailored to your risk profile and goals.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Ready to protect your assets?</strong></p><p>We design irrevocable trusts under Law 219-2012 tailored to your risk profile and goals.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -429,8 +429,8 @@ var PAGES = {
   +'<p>A trust (<em>fideicomiso</em>) is a legal arrangement where a settlor (<em>fideicomitente</em>) transfers assets to a trustee (<em>fiduciario</em>) for the benefit of beneficiaries (<em>fideicomisarios</em>). Law 219-2012 created a modern, flexible trust statute tailored to Puerto Rico\u2019s civil law system.</p>'
   +'<div class="rl-sub-cta" style="margin:32px 0;">'
   +'<p><strong>Have questions about Puerto Rico trust planning?</strong></p>'
-  +'<p>Schedule a free 30-minute strategy call to discuss your situation.</p>'
-  +'<a href="/calendly">Book a Free Strategy Call</a>'
+  +'<p>Schedule a free 30-minute initial consultation to discuss your situation.</p>'
+  +'<a href="/calendly">Book a Free Initial Consultation</a>'
   +'</div>'
   +'<h2>Types of Trusts</h2>'
   +'<h3>Irrevocable Trusts</h3>'
@@ -452,11 +452,11 @@ var PAGES = {
   +'<li>Puerto Rico income tax depends on trust situs, residency, and income source</li>'
   +'<li>Irrevocable trust assets generally removed from federal taxable estate</li>'
   +'<li>Federal estate tax exemption of $15M per individual (made permanent by the One Big Beautiful Bill Act with inflation indexing)</li></ul>'
-  +'<div class="rl-sub-cta" style="margin:36px 0 !important;"><p><strong>Ready to start planning your Puerto Rico trust?</strong></p><p>A 30-minute strategy call will help you understand which trust type fits your situation. Flat-fee pricing.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta" style="margin:36px 0 !important;"><p><strong>Ready to start planning your Puerto Rico trust?</strong></p><p>A free 30-minute initial consultation will help you understand which trust type fits your situation. Flat-fee pricing.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   +'<h2>Common Mistakes</h2>'
   +'<ul><li>Failing to fund the trust after creation</li><li>Choosing the wrong trustee</li><li>Ignoring forced heirship</li><li>Retaining too much control (undermines asset protection)</li><li>Not updating the trust after life changes</li><li>Using a mainland trust without Puerto Rico review</li></ul>'
   +'<div style="background:#f8f6f0;border-left:4px solid #bfa35d;padding:16px 20px;margin:24px 0;border-radius:0 8px 8px 0;"><p style="margin:0 0 8px;font-size:.88rem;"><strong>Go deeper with our Trust Law Series:</strong></p><ul style="margin:0;padding:0 0 0 18px;font-size:.85rem;"><li><a href="/resources/what-is-puerto-rico-trust" style="color:#a68c42;">What Is a Puerto Rico Trust?</a> \u2014 The autonomous estate concept</li><li><a href="/resources/act-60-trust-planning" style="color:#a68c42;">Trust Planning for Act 60 Investors</a> \u2014 Mainland vs. PR trust decision</li><li><a href="/resources/trust-costs-puerto-rico" style="color:#a68c42;">Trust Costs</a> \u2014 Transparent pricing breakdown</li><li><a href="/resources/modifying-irrevocable-trusts" style="color:#a68c42;">Modifying &amp; Decanting Irrevocable Trusts</a> \u2014 When and how changes are possible</li><li><a href="/resources/special-needs-trusts-medicaid" style="color:#a68c42;">Special Needs Trusts &amp; Medicaid</a> \u2014 Protecting beneficiaries with disabilities</li><li><a href="/resources/ilits-and-slats" style="color:#a68c42;">ILITs and SLATs</a> \u2014 Advanced insurance and spousal trust strategies</li></ul></div>'
-  +'<div class="rl-sub-cta"><p><strong>Ready to explore trust planning?</strong></p><p>We create trusts under Law 219-2012 tailored to your assets, family, and goals.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Ready to explore trust planning?</strong></p><p>We create trusts under Law 219-2012 tailored to your assets, family, and goals.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -657,7 +657,7 @@ var PAGES = {
   +'<li><a href="/resources/federal-reporting-act-60">Federal Reporting: FBAR, FATCA &amp; Form 8898</a> \u2014 the filings that survive your move.</li>'
   +'<li><a href="/resources-act60">Estate Planning for Act 60 Decree Holders</a> \u2014 coordinating residency with your estate plan.</li></ul>'
 
-  +'<div class="rl-sub-cta"><p><strong>Planning a move to Puerto Rico under Act 60?</strong></p><p>We help prospective applicants structure their residency and sourcing position before they move \u2014 with the protection of attorney-client privilege. Get it right the first year.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Have questions about your situation?</strong></p><p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -705,8 +705,7 @@ var PAGES = {
   +'<li><strong>Compliance obligations unchanged</strong>\u2014continue meeting residency, reporting, and Act 52 certification requirements</li></ul>'
 
   +'<h2>What This Means for Prospective Applicants</h2>'
-  +'<ul><li><strong>Apply by December 31, 2026</strong> to lock in the 0% rate</li>'
-  +'<li><strong>After 2026:</strong> the 4% rate still represents a significant tax benefit compared to mainland capital gains rates of 20\u201323.8%</li>'
+  +'<ul><li><strong>Applications filed from January 1, 2027:</strong> the 4% rate still represents a significant tax benefit compared to mainland capital gains rates of 20\u201323.8%</li>'
   +'<li><strong>Plan for the $10,000 donation, $5,000 annual report fee, and employment requirements</strong> when budgeting your relocation</li>'
   +'<li><strong>Note the donation allocation:</strong> $5,000 to CECFL-listed organizations + $2,500 to qualifying PR nonprofits (not controlled by you or your family) + $2,500 to the Fondo Especial para la Igualdad Social</li></ul>'
 
@@ -723,16 +722,13 @@ var PAGES = {
   +'<div class="rl-faq"><button class="rl-faq-q" aria-expanded="false">What are the DDEC application and filing fees?</button>'
   +'<div class="rl-faq-a"><p>The DDEC charges: (1) a <strong>$5,005 application fee</strong> at the time of filing; (2) a <strong>$105 acceptance fee</strong> upon decree grant; and (3) an <strong>annual compliance filing fee of $5,000+</strong> thereafter. These are material costs that should be factored into your relocation budget in addition to legal and CPA fees.</p></div></div>'
 
-  +'<div class="rl-faq"><button class="rl-faq-q" aria-expanded="false">Should I apply before December 31, 2026?</button>'
-  +'<div class="rl-faq-a"><p>If you are seriously considering relocating to Puerto Rico under Act 60, filing your application by December 31, 2026 locks in the 0% rate. However, the decree application process involves establishing bona fide residency, structuring entities, and compliance planning\u2014start early to ensure your application is filed on time.</p></div></div>'
-
   +'<h2>Related Resources</h2>'
   +'<ul><li><a href="/resources/act-60-decree-comparison">Decree Comparison Table</a> \u2014 side-by-side comparison of pre-2020, 2020\u20132025, and post-2026 decree requirements</li>'
   +'<li><a href="/resources/annual-compliance-calendar">Annual Compliance Calendar & Deadlines</a> \u2014 DDEC fees, filing deadlines, and donation requirements</li>'
   +'<li><a href="/resources/irs-enforcement-act-60">IRS Enforcement of Act 60</a> \u2014 criminal prosecutions and why attorney privilege matters</li>'
   +'<li><a href="/resources/federal-reporting-act-60">Federal Reporting: FBAR, FATCA, CFC/PFIC</a> \u2014 your federal obligations as a decree holder</li></ul>'
 
-  +'<div class="rl-sub-cta"><p><strong>Need help understanding how Act 38-2026 affects your situation?</strong></p><p>We help both existing decree holders and prospective applicants navigate the new landscape.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Have questions about your situation?</strong></p><p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -785,7 +781,7 @@ var PAGES = {
   +'<li><a href="/resources/compliance-certificate-act-52">Compliance Certificates & AUP</a> \u2014 biennial certification requirements</li>'
   +'<li><a href="/resources/act-60-decree-comparison">Decree Comparison Table</a> \u2014 requirements by decree era</li></ul>'
 
-  +'<div class="rl-sub-cta"><p><strong>Concerned about IRS enforcement?</strong></p><p>We provide attorney-privileged compliance review for Act 60 decree holders.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Have questions about your situation?</strong></p><p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -830,7 +826,7 @@ var PAGES = {
   +'<li>FBAR and FATCA compliance filings</li></ul>'
   +'<p>The ideal approach is a <strong>coordinated team</strong>: legal counsel for structuring, privilege-protected advice, and decree negotiation, plus a CPA for return preparation and financial compliance.</p>'
 
-  +'<div class="rl-sub-cta"><p><strong>Ready to structure your Act 60 plan with legal counsel?</strong></p><p>We coordinate with your CPA to ensure comprehensive compliance.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Have questions about your situation?</strong></p><p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -893,7 +889,7 @@ var PAGES = {
   +'<li><a href="/resources/federal-reporting-act-60">Federal Reporting: FBAR, FATCA, CFC/PFIC</a> \u2014 your federal obligations don\u2019t disappear</li>'
   +'<li><a href="/resources/ddec-revocation-procedures">DDEC Revocation Procedures</a> \u2014 what happens if you don\u2019t comply</li></ul>'
 
-  +'<div class="rl-sub-cta"><p><strong>Need help preparing for your Act 52 compliance certification?</strong></p><p>We coordinate with your CPA to ensure you\u2019re ready before the deadline.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Have questions about your situation?</strong></p><p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -936,7 +932,7 @@ var PAGES = {
 
   +'<p><strong>Note:</strong> This table reflects general requirements. Individual decree terms may vary. Consult qualified Puerto Rico tax counsel to confirm the specific terms applicable to your decree.</p>'
 
-  +'<div class="rl-sub-cta"><p><strong>Not sure which rules apply to your decree?</strong></p><p>We help decree holders of all eras understand their specific obligations and plan accordingly.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Have questions about your situation?</strong></p><p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -978,7 +974,7 @@ var PAGES = {
   +'<h2>Self-Employment Tax</h2>'
   +'<p>Self-employment tax obligations (Social Security and Medicare) apply to Act 60 decree holders who are self-employed or operate as sole proprietors, regardless of decree status. This is a federal obligation that the Act 60 decree does not affect.</p>'
 
-  +'<div class="rl-sub-cta"><p><strong>Need help staying on top of your compliance obligations?</strong></p><p>We provide annual compliance reviews and coordinate with your CPA to ensure all deadlines are met.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Need help staying on top of your compliance obligations?</strong></p><p>We provide annual compliance reviews and coordinate with your CPA to ensure all deadlines are met.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -1010,7 +1006,7 @@ var PAGES = {
   +'<h2>Key Takeaway</h2>'
   +'<p>Act 60 reduces your Puerto Rico tax burden on qualifying income. It does not reduce your federal reporting obligations. Failure to comply with FBAR, FATCA, CFC/PFIC, or Form 8898 requirements can result in severe penalties\u2014even criminal prosecution\u2014independent of your decree status.</p>'
 
-  +'<div class="rl-sub-cta"><p><strong>Need a compliance review of your federal reporting?</strong></p><p>We provide attorney-privileged reviews of your full reporting posture\u2014federal, Puerto Rico, and international.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Have questions about your situation?</strong></p><p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 },
 
@@ -1056,7 +1052,7 @@ var PAGES = {
   +'<li><strong>Respond immediately</strong> to any DDEC communication or deficiency notice</li>'
   +'<li><strong>Document everything</strong>\u2014residency records, donation receipts, employment records, and annual report submissions</li></ul>'
 
-  +'<div class="rl-sub-cta"><p><strong>Received a DDEC deficiency notice?</strong></p><p>We provide attorney-privileged representation in DDEC compliance matters and revocation proceedings.</p><a href="/calendly">Book a Free Strategy Call</a></div>'
+  +'<div class="rl-sub-cta"><p><strong>Have questions about your situation?</strong></p><p>Start with a free 30-minute initial consultation. We will listen, answer your questions, and explain your options.</p><a href="/calendly">Book a Free Initial Consultation</a></div>'
   }
 }
 
@@ -1105,8 +1101,6 @@ function injectResourceCards() {
       cards: [
         { title: 'Bona Fide Residency & Source-of-Income Rules', desc: 'The foundation of every Act 60 plan: the three residency tests under IRC \xa7937 (presence, tax home, closer connection) and how income sourcing decides what the exclusion actually saves you.', url: '/resources/bona-fide-residency-puerto-rico', featured: true },
         { title: 'Act 38-2026 (HB 505): What Changed', desc: 'The most significant changes to Act 60 since the program\u2019s creation \u2014 new 4% rate, grandfathering, $5K annual report fee, 2055 extension.', url: '/resources/act-38-2026-hb-505', featured: true },
-        { title: 'Deadline: Move by Dec 31, 2026, or Just File?', desc: 'Under Act 38-2026, your filing date \u2014 not your move date \u2014 preserves the 0% rate. What 2027 movers must do before year-end.', url: '/resources/act-60-filing-date-vs-move-date-deadline', featured: true },
-        { title: 'Act 60 Savings Calculator: 0% vs. 4%', desc: 'Estimate what filing your Act 60 application by December 31, 2026 (0%) instead of in 2027 (4%) could be worth on your numbers.', url: '/resources/act-60-savings-calculator', featured: true },
         { title: 'Does Act 60 Eliminate GILTI & Subpart F?', desc: 'No \u2014 a bona fide PR resident is still a U.S. shareholder. Why \xa7933 doesn\u2019t shelter CFC inclusions, and what business owners must plan for.', url: '/resources/act-60-gilti-subpart-f-cfc-business-owners' },
         { title: 'Leaving California for Puerto Rico', desc: 'Surviving an FTB residency audit: trailing RSU/option income, the 546-day safe-harbor limits, and what to raise with your California tax advisor.', url: '/resources/leaving-california-for-puerto-rico' },
         { title: 'Leaving New York for Puerto Rico', desc: 'The 183-day statutory-residency trap, the permanent-place-of-abode rule, and why the 548-day safe harbor likely will not rescue a PR move.', url: '/resources/leaving-new-york-for-puerto-rico' },
@@ -1120,7 +1114,7 @@ function injectResourceCards() {
         { title: 'Annual Compliance Calendar & Deadlines', desc: 'Every fee, filing, and deadline Act 60 decree holders must track\u2014DDEC, IRS, FBAR, FATCA, and more.', url: '/resources/annual-compliance-calendar' },
         { title: 'Federal Reporting: FBAR, FATCA, CFC/PFIC', desc: 'Your federal reporting obligations don\u2019t disappear with an Act 60 decree. FBAR, FATCA, Subpart F, and Form 8898.', url: '/resources/federal-reporting-act-60' },
         { title: 'DDEC Revocation Procedures', desc: 'How decrees get revoked, the administrative process, tax reversion consequences, and how to prevent it.', url: '/resources/ddec-revocation-procedures' },
-        { title: 'Act 60 Requirements 2026: Complete Checklist', desc: 'Every requirement to qualify for and keep an Act 60 decree in 2026 \u2014 bona fide residency, the deadline, the home purchase, the $10K donation, and annual reporting \u2014 in one place, with links to every detail.', url: '/resources/act-60-requirements', featured: true },
+        { title: 'Act 60 Requirements 2026: Complete Checklist', desc: 'Every requirement to qualify for and keep an Act 60 decree in 2026 \u2014 bona fide residency, the home purchase, the $10K donation, and annual reporting \u2014 in one place, with links to every detail.', url: '/resources/act-60-requirements', featured: true },
         { title: 'Do You Still Owe U.S. Taxes in Puerto Rico?', desc: 'Moving to Puerto Rico changes your federal taxes \u2014 it doesn\u2019t end them. What IRC \xa7933 excludes, what you still owe, and why you keep filing with the IRS.', url: '/resources/do-you-still-owe-us-taxes-in-puerto-rico' },
         { title: 'Estate Planning for Act 60 Relocatees', desc: 'Your mainland estate plan doesn\u2019t work in Puerto Rico. Forced heirship, unrecognized trusts, and no decree succession \u2014 the five risks Act 60 relocatees face and how to fix them.', url: '/resources/estate-planning-act-60-relocatees' },
         { title: 'Ley 60: Gu\u00EDa para Inversionistas', desc: 'Gu\u00EDa completa de Ley 60 para inversionistas individuales. Requisitos de residencia, beneficios contributivos y errores comunes.', url: '/blog/ley-60-guia-inversionistas-puerto-rico', lang: 'es' }
@@ -1131,11 +1125,10 @@ function injectResourceCards() {
       icon: '\uD83C\uDDFA\uD83C\uDDF8',
       cards: [
         { title: 'Fideicomiso Irrevocable en Puerto Rico', desc: 'Gu\u00EDa completa sobre fideicomisos irrevocables bajo la Ley 219-2012. Protecci\u00F3n de activos, beneficios contributivos y planificaci\u00F3n sucesoral.', url: '/resources/fideicomiso-irrevocable-puerto-rico', lang: 'es' },
-        { title: 'Requisitos de la Ley 60 en 2026', desc: 'Todos los requisitos para cualificar y conservar un decreto de Ley 60 \u2014 residencia bona fide, fecha l\u00EDmite, compra de vivienda, donaci\u00F3n e informes anuales.', url: '/resources/requisitos-ley-60', lang: 'es' },
+        { title: 'Requisitos de la Ley 60 en 2026', desc: 'Todos los requisitos para cualificar y conservar un decreto de Ley 60 \u2014 residencia bona fide, compra de vivienda, donaci\u00F3n e informes anuales.', url: '/resources/requisitos-ley-60', lang: 'es' },
         { title: '\u00BFTodav\u00EDa Paga Impuestos Federales en PR?', desc: 'Mudarse a Puerto Rico cambia sus impuestos federales \u2014 no los elimina. Qu\u00E9 excluye el IRC \u00A7933 y qu\u00E9 sigue debiendo ante el IRS.', url: '/resources/pagas-impuestos-federales-en-puerto-rico', lang: 'es' },
         { title: 'Planificaci\u00F3n Sucesoral en Puerto Rico', desc: 'Todo lo que necesita saber sobre planificaci\u00F3n sucesoral en Puerto Rico. Leg\u00EDtima, testamentos, fideicomisos, poderes y directivas de salud.', url: '/resources/planificacion-sucesoral-puerto-rico', lang: 'es' },
         { title: 'Declaratoria de Herederos', desc: 'El proceso de declaratoria de herederos en Puerto Rico paso a paso. Requisitos, plazos, costos y c\u00F3mo evitarlo.', url: '/resources/declaratoria-de-herederos-puerto-rico', lang: 'es' },
-        { title: 'Fecha l\u00EDmite Ley 60: \u00BFMudarse en 2026 o solo radicar?', desc: 'Bajo la Ley 38-2026, la fecha de radicaci\u00F3n \u2014no la de mudanza\u2014 preserva la tasa de 0%. Qu\u00E9 deben hacer quienes se mudan en 2027 antes de fin de a\u00F1o.', url: '/resources/ley-60-fecha-limite-2026', lang: 'es', featured: true }
       ]
     }
   ];
@@ -1174,8 +1167,8 @@ function injectResourceCards() {
   /* Add booking CTA to Resources hub */
   html += '<div style="max-width:680px;margin:48px auto;padding:40px 36px;background:linear-gradient(160deg,#1a2033 0%,#243047 100%);border-radius:10px;text-align:center;box-sizing:border-box;">'
     + '<h2 style="font-family:var(--heading-font-font-family,Georgia,serif);font-size:1.35rem;font-weight:700;color:#fff;margin:0 0 12px;letter-spacing:-.02em;">Have Questions About What You\u2019re Reading?</h2>'
-    + '<p style="color:rgba(255,255,255,.6);font-size:.9rem;line-height:1.6;margin:0 0 24px;max-width:500px;margin-left:auto;margin-right:auto;">Our articles provide general guidance, but every situation is different. Schedule a free 30-minute strategy call for personalized advice.</p>'
-    + '<a href="/calendly" style="display:inline-block;padding:14px 28px;background:#bfa35d;color:#1a2033;font-size:.85rem;font-weight:700;text-decoration:none;border-radius:6px;transition:background .25s;">Book a Free Strategy Call</a>'
+    + '<p style="color:rgba(255,255,255,.6);font-size:.9rem;line-height:1.6;margin:0 0 24px;max-width:500px;margin-left:auto;margin-right:auto;">Our articles provide general guidance, but every situation is different. Schedule a free 30-minute initial consultation for personalized advice.</p>'
+    + '<a href="/calendly" style="display:inline-block;padding:14px 28px;background:#bfa35d;color:#1a2033;font-size:.85rem;font-weight:700;text-decoration:none;border-radius:6px;transition:background .25s;">Book a Free Initial Consultation</a>'
     + '<p style="color:rgba(255,255,255,.4);font-size:.8rem;margin-top:14px;">Or call <a href="tel:+17872361657" style="color:#bfa35d;text-decoration:none;">(787) 236-1657</a></p>'
     + '</div>';
 
@@ -1210,12 +1203,23 @@ function injectSubpage() {
     }
   }
 
-  /* Fallback to common Squarespace content wrappers */
+  /* Fallback to common Squarespace content wrappers — inside <main> only.
+     Squarespace renamed #sections to article#page-regions, so the first
+     lookup above now misses; and the older /resources-* pages are blank
+     Squarespace pages with no section of their own. The un-scoped
+     '.page-section .content-wrapper' therefore matched the FOOTER's section:
+     the article replaced the footer's contact details and disclaimers and
+     rendered dark-on-navy underneath the footer offer bar, with an empty
+     band where the page body should be. Never inject outside <main>.
+     (Dec 25 2026) */
   if (!target) {
-    target = document.querySelector('.page-section .content-wrapper')
-          || document.querySelector('main .content-wrapper')
-          || document.querySelector('main article')
-          || document.querySelector('#page .content-wrapper');
+    var mainEl = document.querySelector('main#page') || document.querySelector('main');
+    if (mainEl) {
+      target = mainEl.querySelector('.page-section .content-wrapper')
+            || mainEl.querySelector('.content-wrapper')
+            || mainEl.querySelector('article')
+            || mainEl;
+    }
   }
 
   if (!target) return;
@@ -1297,10 +1301,53 @@ function fixHeaderOverlap() {
   }
 }
 
+/* The native /resources hub (a Squarespace Code block) still titles its Act 60
+   group "Act 60 Decree Toolkit — File Before Dec 31, 2026" and opens it with
+   cards for the three deadline pages Hans retired on Dec 21, 2026. Until that
+   Code block is edited in Squarespace: drop the deadline from the heading and
+   intro, and remove the cards for the retired pages. No-op once the native
+   block is updated — delete it then. (Dec 25 2026) */
+function retireDeadlineToolkit() {
+  if (path !== '/resources') return;
+  var hub = document.querySelector('.rl-article-hub');
+  if (!hub || hub.dataset.rlToolkitRetired) return;
+
+  var retired = [
+    '/resources/act-60-filing-date-vs-move-date-deadline',
+    '/resources/act-60-savings-calculator',
+    '/resources/ley-60-fecha-limite-2026'
+  ];
+  var cards = hub.querySelectorAll('.rl-card');
+  for (var i = 0; i < cards.length; i++) {
+    var links = cards[i].querySelectorAll('a[href]');
+    for (var j = 0; j < links.length; j++) {
+      var href = (links[j].getAttribute('href') || '').replace(/^https?:\/\/(www\.)?riefkohllaw\.com/, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+      if (retired.indexOf(href) > -1) {
+        if (cards[i].parentNode) cards[i].parentNode.removeChild(cards[i]);
+        break;
+      }
+    }
+  }
+
+  var heads = hub.querySelectorAll('h3');
+  for (var k = 0; k < heads.length; k++) {
+    var t = heads[k].textContent || '';
+    if (t.indexOf('Act 60 Decree Toolkit') > -1 && /Dec(ember)?\.? 31|File Before/i.test(t)) {
+      heads[k].textContent = 'Act 60 Decree Toolkit';
+      var intro = heads[k].nextElementSibling;
+      if (intro && intro.tagName === 'P' && /Deadline mechanics/i.test(intro.textContent || '')) {
+        intro.textContent = 'Eligibility, requirements, costs, and state-departure planning for prospective decree holders.';
+      }
+    }
+  }
+  hub.dataset.rlToolkitRetired = '1';
+}
+
 function run() {
   injectSubpage();
   injectResourceCards();
   fixHeaderOverlap();
+  retireDeadlineToolkit();
 }
 
 /* Use MutationObserver to detect when Squarespace renders page content */

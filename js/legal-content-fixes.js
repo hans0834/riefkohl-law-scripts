@@ -95,10 +95,9 @@ function addAct60Disclaimer() {
   var notice = document.createElement('div');
   notice.id = 'rl-act60-sunset-notice';
   notice.style.cssText = 'margin:20px 0 28px;padding:18px 22px;background:#fef9e7;border:1px solid #f0c040;border-left:4px solid #d4a017;border-radius:4px;font-size:.88rem;color:#5a4a00;line-height:1.6;';
-  notice.innerHTML = '<p style="margin:0 0 8px;font-weight:700;font-size:.95rem;">Important: 2026 Act 60 Legislative Changes</p>'
-    + '<p style="margin:0 0 6px;">Under Act 38-2026 (House Bill 505, signed March 10, 2026), the <strong>0% tax rate on capital gains, interest, and dividends</strong> for Individual Resident Investors is available only for applications submitted <strong>on or before December 31, 2026</strong>.</p>'
-    + '<p style="margin:0 0 6px;">Applications filed on or after January 1, 2027 will be subject to a <strong>4% preferential tax rate</strong> on passive income. Existing decree holders keep their current terms (0% through December 31, 2035) and may elect to extend to December 31, 2055 at the 4% rate. Benefits for new filers run through 2055.</p>'
-    + '<p style="margin:0;"><strong>If you are considering relocating to Puerto Rico, contact us immediately</strong> to begin your application before the December 31, 2026 deadline. <a href="/calendly" style="color:#8b6914;text-decoration:underline;">Schedule a strategy call</a>.</p>';
+  notice.innerHTML = '<p style="margin:0 0 8px;font-weight:700;font-size:.95rem;">Act 38-2026: Two Rate Regimes for Individual Resident Investors</p>'
+    + '<p style="margin:0 0 6px;">Under Act 38-2026 (House Bill 505, signed March 10, 2026), the <strong>0% tax rate on capital gains, interest, and dividends</strong> for Individual Resident Investors applies to applications filed on or before December 31, 2026.</p>'
+    + '<p style="margin:0;">Applications filed on or after January 1, 2027 are subject to a <strong>4% preferential tax rate</strong> on passive income. Existing decree holders keep their current terms (0% through December 31, 2035) and may elect to extend to December 31, 2055 at the 4% rate. Benefits for new filers run through 2055.</p>';
 
   /* Insert after the first real paragraph (skip spacer paragraphs) */
   var h1 = htmlContent.querySelector('h1');
@@ -1560,7 +1559,7 @@ function addBookingQualifier() {
     var parentTag = node.parentNode && node.parentNode.tagName;
     if (parentTag === 'SCRIPT' || parentTag === 'STYLE' || parentTag === 'A' || parentTag === 'BUTTON') continue;
     if (node.nodeValue.indexOf('Schedule Your Free Strategy Call') >= 0) {
-      node.nodeValue = node.nodeValue.replace('Schedule Your Free Strategy Call', 'Schedule Your Free Consultation');
+      node.nodeValue = node.nodeValue.replace('Schedule Your Free Strategy Call', 'Schedule Your Free Initial Consultation');
     }
   }
 
@@ -1631,18 +1630,96 @@ function fixHeaderInjectionOverlap() {
   var header = document.querySelector('header.header') || document.querySelector('header');
   if (!header) return;
 
+  /* Two rules keep this stable (rewritten Dec 25 2026):
+     1. Measure everything first, then write. The theme puts a near-zero
+        transition on every element, so a position read straight after a style
+        change still reports the old layout. The previous version cleared a
+        margin and re-measured in the same breath; every other call therefore
+        concluded no margin was needed and dropped it, which left breadcrumbs
+        under the header on some loads and after a resize.
+     2. One mechanism per region. Elements outside <main> (the breadcrumb, or
+        a banner placed next to the call bar) get a top margin. Everything
+        inside <main> is cleared by padding <main> itself (see pageTopPadding),
+        so a banner inside <main> no longer carries a margin of its own. */
   function adjust() {
     if (getComputedStyle(header).position !== 'absolute') return;
     var headerBottom = header.offsetTop + header.offsetHeight;
+    var main = document.querySelector('main#page') || document.querySelector('main');
+    var writes = [];
+    var shift = 0;        /* how far <main> will move once the margins below apply */
+    var inner = null;     /* an element inside <main> whose old margin we remove */
+    var innerMT = 0;
+
     ['.rl-urgency-banner', 'nav.rl-breadcrumb'].forEach(function(sel) {
       var el = document.querySelector(sel);
       if (!el) return;
-      el.style.marginTop = '';
-      var top = el.getBoundingClientRect().top + window.pageYOffset;
-      if (top < headerBottom) {
-        el.style.marginTop = Math.ceil(headerBottom - top) + 'px';
+      var curMT = parseFloat(window.getComputedStyle(el).marginTop) || 0;
+      if (main && main.contains(el)) {
+        if (el.style.marginTop) { writes.push([el, '']); inner = el; innerMT = curMT; }
+        return;
       }
+      var naturalTop = el.getBoundingClientRect().top + window.pageYOffset - curMT;
+      var need = Math.max(0, Math.ceil(headerBottom - naturalTop));
+      writes.push([el, need ? need + 'px' : '']);
+      if (main && (el.compareDocumentPosition(main) & 4)) shift += need - curMT;   /* 4 = main follows el */
     });
+
+    var pad = main ? pageTopPadding(main, headerBottom, shift, inner, innerMT) : null;
+
+    writes.forEach(function(w) { w[0].style.marginTop = w[1]; });
+    if (pad !== null) main.style.paddingTop = pad;
+  }
+
+  /* Whole-page safety net (Dec 25 2026). On several pages the first thing in
+     <main> started underneath the header, so the page title or opening panel
+     was hidden behind the logo and navigation (/privacy-policy, /disclaimer,
+     /review, some Spanish pages). Find where the page's first visible content
+     would start and, only if that is under the header, pad <main> down by the
+     difference. Pages that already clear the header get no padding. Reads
+     only; returns the padding to set ('' for none), or null to leave as is. */
+  function pageTopPadding(main, headerBottom, shift, inner, innerMT) {
+    var curPT = parseFloat(window.getComputedStyle(main).paddingTop) || 0;
+    var walker = document.createTreeWalker(main, NodeFilter.SHOW_ELEMENT, null, false);
+    var top = Infinity, seen = 0, node, topEl = null;
+    while ((node = walker.nextNode()) && seen < 60) {
+      var tag = node.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') continue;
+      if (node.closest('.section-background, .section-border')) continue;
+      var isMedia = tag === 'IMG' || tag === 'IFRAME' || tag === 'VIDEO';
+      var hasText = false;
+      if (!isMedia) {
+        for (var c = node.firstChild; c; c = c.nextSibling) {
+          if (c.nodeType === 3 && c.nodeValue.trim().length > 1) { hasText = true; break; }
+        }
+      }
+      if (!isMedia && !hasText) continue;
+      var r = node.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) continue;
+      var cs = window.getComputedStyle(node);
+      if (cs.visibility === 'hidden' || cs.display === 'none' || cs.position === 'fixed') continue;
+      seen++;
+      var t = r.top + window.pageYOffset;
+      if (inner && inner.contains(node)) t -= innerMT;
+      if (t < top) { top = t; topEl = node; }
+    }
+    if (top === Infinity) return null;
+    /* If that first element sits inside a panel with its own background (a
+       navy title band, a card), clear the panel's top edge, not just the text. */
+    for (var a = topEl && topEl.parentElement; a && a !== main; a = a.parentElement) {
+      var as = window.getComputedStyle(a);
+      var painted = (as.backgroundImage && as.backgroundImage !== 'none') ||
+                    !/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(as.backgroundColor);
+      if (!painted) continue;
+      var ar = a.getBoundingClientRect();
+      if (ar.height > 1400) break;
+      var at = ar.top + window.pageYOffset;
+      if (inner && inner.contains(a)) at -= innerMT;
+      if (at < top) top = at;
+    }
+    var naturalTop = top - curPT + shift;
+    return naturalTop < headerBottom - 1
+      ? Math.ceil(headerBottom - naturalTop + 16) + 'px'
+      : '';
   }
 
   adjust();
@@ -1654,7 +1731,60 @@ function fixHeaderInjectionOverlap() {
       resizeTimer = setTimeout(adjust, 150);
     });
     setTimeout(adjust, 2500);
+    /* Late-injected page bodies (resources-fix.js) and the logo image can
+       still move things after 2.5s. */
+    setTimeout(adjust, 5000);
+    window.addEventListener('load', adjust);
   }
+}
+
+/* ================================================
+   36. "FREE STRATEGY CALL" -> "FREE INITIAL CONSULTATION" (SITEWIDE)
+   Hans retired the "free strategy call/session" wording on Dec 21 2026:
+   the offer is a general free 30-minute initial consultation. The injected
+   scripts were updated then; this pass covers the wording still typed into
+   native Squarespace blocks (the site-wide footer button and ~100 pages and
+   posts, EN + ES) until those blocks are edited in Squarespace. Visible text
+   only. Safe to delete once a site scan finds no "strategy call" left.
+   ================================================ */
+function renameStrategyCallOffers() {
+  if (!document.body) return;
+  var quick = /strategy (call|session)|estrat[e\u00e9]gi/i;
+  if (!quick.test(document.body.textContent || '')) return;
+
+  /* Match the capitalisation of the phrase being replaced. */
+  function recase(src, lower, title) {
+    var words = src.replace(/^\s+/, '').split(/\s+/);
+    var firstUp = /^[A-Z\u00c1\u00c9\u00cd\u00d3\u00da]/.test(words[0] || '');
+    var lastUp = /^[A-Z\u00c1\u00c9\u00cd\u00d3\u00da]/.test(words[words.length - 1] || '');
+    if (src === src.toUpperCase()) return title.toUpperCase();
+    if (firstUp && lastUp) return title;
+    if (firstUp) return lower.charAt(0).toUpperCase() + lower.slice(1);
+    return lower;
+  }
+  var rules = [
+    /* "initial strategy call" would otherwise become "initial initial consultation" */
+    [/\binitial\s+strategy\s+(?:call|session)\b/gi, 'initial consultation', 'Initial Consultation'],
+    [/\bstrategy\s+(?:call|session)\b/gi, 'initial consultation', 'Initial Consultation'],
+    [/(?:llamada|consulta|sesi[o\u00f3]n)(?:\s+de)?\s+estrat[e\u00e9]gi(?:ca|a)(?:\s+inicial)?/gi, 'consulta inicial', 'Consulta Inicial']
+  ];
+
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  var nodes = [];
+  while (walker.nextNode()) {
+    var node = walker.currentNode;
+    var tag = node.parentNode && node.parentNode.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'NOSCRIPT') continue;
+    if (quick.test(node.nodeValue)) nodes.push(node);
+  }
+  nodes.forEach(function(node) {
+    var v = node.nodeValue;
+    rules.forEach(function(r) {
+      v = v.replace(r[0], function(m) { return recase(m, r[1], r[2]); });
+    });
+    /* llamada / sesión / consulta are all feminine, so articles still agree. */
+    if (v !== node.nodeValue) node.nodeValue = v;
+  });
 }
 
 /* ================================================
@@ -1665,8 +1795,9 @@ function fixSpanishBookingCta() {
   if (window.location.pathname !== '/espanol-cita') return;
   var btns = document.querySelectorAll('a.sqs-block-button-element');
   for (var i = 0; i < btns.length; i++) {
-    if (btns[i].textContent.trim() === 'Book Your Free Strategy Call') {
-      btns[i].textContent = 'Reserve su consulta gratuita de 30 minutos';
+    var bt = btns[i].textContent.trim();
+    if (bt === 'Book Your Free Strategy Call' || bt === 'Book a Free Initial Consultation') {
+      btns[i].textContent = 'Reserve su consulta inicial gratuita de 30 minutos';
     }
   }
 }
@@ -1892,6 +2023,8 @@ function runLegalFixes() {
   /* 35. Raw-HTML blog posts: approved corrections + placeholder entries */
   fixRawHtmlPosts();
   removeRawPostEntries();
+  /* 36. Native "strategy call" wording -> "initial consultation" */
+  renameStrategyCallOffers();
 }
 
 /* Run on DOMContentLoaded and again after a delay for dynamic content */

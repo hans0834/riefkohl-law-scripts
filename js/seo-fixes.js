@@ -40,6 +40,49 @@
   } catch (e) { /* never break the site */ }
 })();
 
+/* ============================================================================
+   RETIRED ACT 60 DEADLINE PAGES  —  added 2026-12-25
+   Hans retired the Dec 31, 2026 filing-deadline marketing on Dec 21, 2026 and
+   chose to unpublish these three pages with 301 redirects. The 301s are set in
+   Squarespace (Settings > Developer Tools > URL Mappings) and that needs a
+   Squarespace sign-in; until it is done the pages are still served. This sends
+   visitors to the destination the 301 will use, and marks the page noindex so
+   it drops out of search in the meantime.
+
+   DELETE THIS BLOCK once the pages are unpublished and the URL mappings exist.
+   Safety: same rules as the staging guard above. Never redirects the editor or
+   a logged-in author, and can never throw. Bypass: append ?noretireredirect=1
+   ========================================================================== */
+(function () {
+  try {
+    var RETIRED = {
+      '/resources/act-60-filing-date-vs-move-date-deadline': '/act-60-tax-incentives',
+      '/resources/act-60-savings-calculator': '/act-60-tax-incentives',
+      '/resources/ley-60-fecha-limite-2026': '/espanol-ley-60'
+    };
+    var here = location.pathname.replace(/\/+$/, '');
+    var dest = RETIRED[here];
+    if (!dest) return;
+
+    if (!document.querySelector('meta[name="robots"][data-retired-page]')) {
+      var m = document.createElement('meta');
+      m.setAttribute('name', 'robots');
+      m.setAttribute('content', 'noindex, follow');
+      m.setAttribute('data-retired-page', '1');
+      (document.head || document.documentElement).appendChild(m);
+    }
+
+    if (/[?&]noretireredirect=1/.test(location.search)) return;        // explicit bypass
+    if (window.self !== window.top) return;                            // editor renders in an iframe
+    try {
+      var ctx = window.Static && window.Static.SQUARESPACE_CONTEXT;
+      if (ctx && ctx.authenticatedAccount) return;                     // logged-in author
+    } catch (e) {}
+
+    location.replace(dest);
+  } catch (e) { /* never break the site */ }
+})();
+
 /* Preconnect hints — start DNS/TLS early for key external resources */
 (function(){
 /* EDITOR GUARD: never run inside the Squarespace editor (same-origin frame under /config). Fails open. */
@@ -82,7 +125,7 @@ var SEO = {
   '/': {
     h1: 'Puerto Rico Law Firm — Trusts, Estate Planning & Business Law',
     title: 'Puerto Rico Trusts, Estate Planning & Act 60 Attorney | Riefkohl Law',
-    meta: 'Puerto Rico attorney for trusts, estate planning, and Act 60 tax incentives. Flat-fee pricing, bilingual service, free strategy call. (787) 236-1657.',
+    meta: 'Puerto Rico attorney for trusts, estate planning, and Act 60 tax incentives. Flat-fee pricing, bilingual service, free 30-minute consultation. (787) 236-1657.',
     schema: null
   },
   '/services': {
@@ -104,7 +147,7 @@ var SEO = {
   '/contact': {
     h1: 'Contact Riefkohl Law in San Juan, Puerto Rico',
     title: 'Contact a Puerto Rico Attorney — San Juan | Riefkohl Law',
-    meta: 'Contact Riefkohl Law in San Juan, PR. Call (787) 236-1657 or book a free strategy call for estate planning, trusts, and business law.',
+    meta: 'Contact Riefkohl Law in San Juan, PR. Call (787) 236-1657 or book a free 30-minute initial consultation for estate planning, trusts, and business law.',
     schema: null
   },
   '/blog': {
@@ -120,7 +163,7 @@ var SEO = {
   '/calendly': {
     h1: 'Schedule a Free Legal Consultation',
     title: 'Schedule a Free 30-Minute Consultation | Riefkohl Law',
-    meta: 'Book a complimentary strategy call with Riefkohl Law. Discuss your Puerto Rico trust, estate plan, or business matter. No obligation.',
+    meta: 'Book a free 30-minute initial consultation with Riefkohl Law. Discuss your Puerto Rico trust, estate plan, or business matter. No obligation.',
     schema: null
   },
   '/puerto-rico-trusts': {
@@ -227,7 +270,7 @@ var SEO = {
           'name': 'How much does estate planning cost in Puerto Rico?',
           'acceptedAnswer': {
             '@type': 'Answer',
-            'text': 'Riefkohl Law offers flat-fee estate planning services, providing cost transparency from the start. The fee depends on the complexity of your plan — a basic will differs in cost from a comprehensive trust-based estate plan. Contact us for a free strategy call to discuss your needs and receive a specific quote.'
+            'text': 'Riefkohl Law offers flat-fee estate planning services, providing cost transparency from the start. The fee depends on the complexity of your plan — a basic will differs in cost from a comprehensive trust-based estate plan. Contact us for a free 30-minute initial consultation to discuss your needs and receive a specific quote.'
           }
         }
       ]
@@ -240,7 +283,7 @@ var SEO = {
     // export-services / software 4%-corporate cluster, but the old meta led with
     // individual-investor capital gains — a query/snippet mismatch (3,424 impr, 0.4% CTR).
     // Title left unchanged: it lifted reach/rank in late June and is still settling.
-    meta: 'Puerto Rico Act 60: 4% corporate rate for export-services and software firms, 0% capital gains if you file by Dec 31, 2026. Do you qualify? Free call.',
+    meta: 'Puerto Rico Act 60 attorney: 4% corporate rate for export-services and software firms, investor decrees, compliance and IRS defense. Flat-fee pricing.',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -250,7 +293,7 @@ var SEO = {
           'name': 'What is Act 60 in Puerto Rico?',
           'acceptedAnswer': {
             '@type': 'Answer',
-            'text': 'Act 60 (the Puerto Rico Incentives Code of 2019) consolidates former Acts 20 and 22, providing tax incentives for businesses and individuals who relocate to Puerto Rico. Export service businesses can receive a 4% fixed corporate income tax rate under Chapter 3. For individual investors under Chapter 2, applications filed by December 31, 2026 may still qualify for 0% on capital gains; applications filed from January 1, 2027 carry a 4% preferential tax rate on passive income. The program has been extended through 2055. Consult an attorney to verify current eligibility and terms.'
+            'text': 'Act 60 (the Puerto Rico Incentives Code of 2019) consolidates former Acts 20 and 22, providing tax incentives for businesses and individuals who relocate to Puerto Rico. Export service businesses can receive a 4% fixed corporate income tax rate under Chapter 3. For individual investors under Chapter 2, applications filed by December 31, 2026 qualify for 0% on capital gains; applications filed from January 1, 2027 carry a 4% preferential tax rate on passive income. The program has been extended through 2055. Consult an attorney to verify current eligibility and terms.'
           }
         },
         {
@@ -404,7 +447,7 @@ var SEO = {
   '/business-formation': {
     h1: 'Puerto Rico Business Formation — LLC, Corp & Startup Services',
     title: 'Puerto Rico LLC Formation — Business Attorney | Riefkohl Law',
-    meta: 'Form your Puerto Rico LLC or corporation with a flat-fee business attorney: entity selection, Certificate of Organization, EIN & registered agent. Free strategy call.',
+    meta: 'Form your Puerto Rico LLC or corporation with a flat-fee business attorney: entity selection, Certificate of Organization, EIN & registered agent. Free consultation.',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -936,7 +979,7 @@ var SEO = {
   },
   '/resources/avoiding-probate-legitima': {
     h1: 'Avoiding Probate in Puerto Rico: Trusts and the Leg\u00edtima',
-    meta: 'How to avoid forced heirship and probate in Puerto Rico using trusts. Learn what the leg\u00edtima means for your estate and how to plan around it. Free strategy call.',
+    meta: 'How to avoid forced heirship and probate in Puerto Rico using trusts. Learn what the leg\u00edtima means for your estate and how to plan around it. Free consultation.',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -1265,7 +1308,7 @@ var SEO = {
   },
   '/resources/asset-protection-irrevocable-trusts': {
     h1: 'Puerto Rico Asset Protection Trusts Under Law 219-2012',
-    meta: 'Learn how irrevocable trusts under Puerto Rico\'s Law 219-2012 protect your assets from creditors, lawsuits, and divorce. Schedule a free strategy call.',
+    meta: 'Learn how irrevocable trusts under Puerto Rico\'s Law 219-2012 protect your assets from creditors, lawsuits, and divorce. Schedule a free consultation.',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -2092,40 +2135,6 @@ var SEO = {
       ]
     }
   },
-  '/resources/act-60-filing-date-vs-move-date-deadline': {
-    h1: 'Act 60 Deadline: Move by December 31, 2026, or Just File?',
-    meta: 'Under Act 38-2026, your Act 60 filing date (not your move date) preserves the 0% rate. What the December 31, 2026 deadline actually requires of 2027 movers.',
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      'mainEntity': [
-        {
-          '@type': 'Question',
-          'name': 'Do I have to move to Puerto Rico by December 31, 2026?',
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': 'No. The December 31, 2026 cutoff is a filing deadline, not a moving deadline. To seek the legacy 0% regime, a complete Act 60 application must be filed with the DDEC by year-end. You can file before you physically relocate, based on a sworn statement of intent to become a bona fide Puerto Rico resident, though the tax benefits still require establishing bona fide Puerto Rico residency.'
-          }
-        },
-        {
-          '@type': 'Question',
-          'name': 'What happens if I file my Act 60 application on or after January 1, 2027?',
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': 'Your application generally falls under the new 4% regime through December 31, 2055 instead of the legacy 0% regime, and two added requirements attach: a rolling six-year non-residency look-back and recordation of your Puerto Rico residence in the Property Registry within two years.'
-          }
-        },
-        {
-          '@type': 'Question',
-          'name': 'Does the decree approval date affect my Act 60 tax rate?',
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': 'No. The filing date controls the rate. DDEC approval may come months later; the decree takes effect when you accept it under oath, and its benefits apply to qualifying income that accrues after you have established bona fide Puerto Rico residency. Retain proof of a timely, complete filing.'
-          }
-        }
-      ]
-    }
-  },
   '/resources/act-60-gilti-subpart-f-cfc-business-owners': {
     h1: 'Does Act 60 Eliminate GILTI & Subpart F Tax?',
     meta: 'No. A Puerto Rico Act 60 decree does not switch off GILTI or Subpart F on your CFC, and IRC §933 does not shelter it. What business owners must plan for.',
@@ -2155,66 +2164,6 @@ var SEO = {
           'acceptedAnswer': {
             '@type': 'Answer',
             'text': 'Often, but it depends on your facts. Moving genuine operations into a properly established Puerto Rico entity can change the analysis, while a paper move that leaves the CFC offshore generally does not. Unwinding or relocating a foreign company can itself trigger U.S. tax and should be modeled with counsel and your CPA first.'
-          }
-        }
-      ]
-    }
-  },
-  '/resources/act-60-savings-calculator': {
-    h1: 'Act 60 Savings Calculator: 0% vs. 4% Filing Deadline',
-    meta: 'Free calculator: estimate the Puerto Rico tax difference between filing your Act 60 application by December 31, 2026 (0%) versus in 2027 (4%). Not tax advice.',
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      'mainEntity': [
-        {
-          '@type': 'Question',
-          'name': 'How accurate is the Act 60 savings calculator?',
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': 'It is a simplified illustration, not a tax projection. It applies a flat 0% (legacy) or 4% (new regime) Puerto Rico rate to the covered income and post-move gains you enter. It does not separate pre-move from post-move gains, model federal tax, or account for program fees and the annual charitable contribution.'
-          }
-        },
-        {
-          '@type': 'Question',
-          'name': 'Why doesn’t the calculator count gains that built up before I move?',
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': 'Because pre-move appreciation generally is not eligible for the 0%/4% rate. Under the federal 10-year lookback rule, gains that accrued before you established Puerto Rico residency typically remain U.S.-taxable. Dated valuations as of your residency start date separate pre-move from post-move gain.'
-          }
-        }
-      ]
-    }
-  },
-  '/resources/ley-60-fecha-limite-2026': {
-    h1: 'Fecha límite de la Ley 60: ¿Mudarse en 2026 o solo radicar?',
-    meta: 'Bajo la Ley 38-2026, la fecha de radicación —no la de mudanza— preserva la tasa de 0%. Qué exige la fecha límite del 31 de diciembre de 2026.',
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      'mainEntity': [
-        {
-          '@type': 'Question',
-          'name': '¿Tengo que mudarme a Puerto Rico para el 31 de diciembre de 2026?',
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': 'No. La fecha límite del 31 de diciembre de 2026 es una fecha de radicación, no de mudanza. Lo que debe hacerse para fin de año es radicar una solicitud completa ante el DDEC para procurar el régimen heredado de 0%. Usted puede radicar antes de reubicarse físicamente, sobre la base de una declaración jurada de intención, aunque los beneficios aún requieren establecer la residencia bona fide de Puerto Rico.'
-          }
-        },
-        {
-          '@type': 'Question',
-          'name': '¿Qué pasa si radico en o después del 1 de enero de 2027?',
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': 'Por lo general, su solicitud queda bajo el nuevo régimen de 4% (hasta el 31 de diciembre de 2055) en lugar del régimen heredado de 0%, y se añaden dos requisitos: un periodo móvil de no residencia de seis años y la inscripción de su residencia en el Registro de la Propiedad dentro de dos años.'
-          }
-        },
-        {
-          '@type': 'Question',
-          'name': '¿La fecha de aprobación del decreto afecta mi tasa?',
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': 'No. La fecha de radicación determina la tasa. La aprobación del DDEC puede llegar meses después; los beneficios aplican al ingreso cualificado que se acumule después de haber establecido la residencia bona fide de Puerto Rico. Conserve la evidencia de una radicación oportuna y completa.'
           }
         }
       ]
@@ -2463,7 +2412,7 @@ var SEO = {
   '/resources/act-60-requirements': {
     h1: 'Act 60 Requirements 2026: The Complete Eligibility Checklist',
     title: 'Act 60 Requirements 2026 — Full Checklist | Riefkohl Law',
-    meta: 'Every requirement to qualify for and keep an Act 60 decree in 2026 — bona fide residency, the deadline, the home purchase, the $10K donation, and annual reporting.',
+    meta: 'Every requirement to qualify for and keep an Act 60 decree — bona fide residency, the home purchase, the $10K donation, and annual reporting.',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -2498,7 +2447,7 @@ var SEO = {
   '/resources/requisitos-ley-60': {
     h1: 'Requisitos de la Ley 60 en 2026: La Lista Completa de Elegibilidad',
     title: 'Requisitos de la Ley 60 en 2026 | Riefkohl Law',
-    meta: 'Todos los requisitos para cualificar y conservar un decreto de Ley 60 en 2026 — residencia bona fide, fecha límite, compra de vivienda, donación e informes anuales.',
+    meta: 'Todos los requisitos para cualificar y conservar un decreto de Ley 60 — residencia bona fide, compra de vivienda, donación e informes anuales.',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -3402,7 +3351,8 @@ function injectDisclaimer() {
 
   var disc = document.createElement('div');
   disc.id = 'rl-legal-disclaimer';
-  disc.style.cssText = 'max-width:1140px;margin:0 auto;padding:20px 28px 24px;border-top:1px solid #e8e9ee;text-align:center;font-size:.75rem;color:#706b62;line-height:1.5;';
+  /* Colours for the navy footer (was #706b62 on #16213E, unreadable). Dec 25 2026 */
+  disc.style.cssText = 'max-width:880px;margin:8px auto 0;padding:20px 28px 24px;border-top:1px solid rgba(191,163,93,.28);text-align:center;font-size:.75rem;color:rgba(255,255,255,.6);line-height:1.5;';
   disc.innerHTML = '<p style="margin:0 0 6px;"><strong>Legal Disclaimer</strong></p>'
     + '<p style="margin:0 0 4px;">The information on this website is for general informational purposes only and does not constitute legal or tax advice. No attorney-client relationship is created by accessing this site, submitting a contact form, or scheduling a consultation. Confidential or time-sensitive information should not be sent through this website.</p>'
     + '<p style="margin:0 0 4px;">Tax results depend on individual circumstances including residency, income sourcing, and applicable law. Past results do not guarantee future outcomes.</p>'
@@ -3855,8 +3805,7 @@ var CORE_HREFLANG_PAIRS = [
   ['/resources/what-is-puerto-rico-trust', '/resources/que-es-un-fideicomiso-en-puerto-rico'],
   ['/resources/avoiding-probate-legitima', '/resources/como-evitar-el-proceso-sucesorio-en-puerto-rico'],
   ['/resources/trust-costs-puerto-rico', '/resources/cuanto-cuesta-un-fideicomiso-en-puerto-rico'],
-  /* Act 60 deadline EN↔ES pair — added Jun 26 2026; publish BOTH /resources pages together so hreflang never points at a 404. */
-  ['/resources/act-60-filing-date-vs-move-date-deadline', '/resources/ley-60-fecha-limite-2026'],
+  /* Act 60 deadline EN↔ES pair removed 2026-12-21: both pages unpublished and 301-redirected (Hans). */
   /* Act 60 requirements pillar + "still owe US taxes" EN↔ES pairs — added Jul 2026; publish BOTH pages of each pair together so hreflang never points at a 404. */
   ['/resources/act-60-requirements', '/resources/requisitos-ley-60'],
   ['/resources/do-you-still-owe-us-taxes-in-puerto-rico', '/resources/pagas-impuestos-federales-en-puerto-rico'],
